@@ -1,0 +1,91 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH'
+
+stages: [check, publish]
+
+check-wallet:
+  stage: check
+  image: oven/bun:1.4.4
+  rules:
+    - changes:
+        - web/src/features/wallet/**/*
+        - web/src/i18n/locales/*.json
+        - web/src/styles/wallet-top-up.css
+        - web/package.json
+        - web/bun.lock
+        - .gitlab-ci.yml
+  script:
+    - cd web
+    - bun install --frozen-lockfile
+    - bun check -b
+    - bun run test -- src/features/wallet/__tests__/shtabium-wallet.test.tsx
+    - bun x oxlint -c .oxlintrc.json src/features/wallet/shtabium-wallet.tsx src/features/wallet/shtabium-api.ts src/features/wallet/shtabium-top-up*.tsx src/features/wallet/lib/format.ts src/features/wallet/__tests__/shtabium-wallet.test.tsx
+    - bun x oxfmt -c .oxfmtrc.json --check src/features/wallet/shtabium-wallet.tsx src/features/wallet/shtabium-api.ts src/features/wallet/shtabium-top-up*.tsx src/features/wallet/lib/format.ts src/features/wallet/__tests__/shtabium-wallet.test.tsx src/styles/wallet-top-up.css
+    - bun run build
+
+docker-publish:
+  stage: publish
+  image: docker:27.4.1-cli
+  services:
+    - name: docker:27.4.1-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_DEFAULT_PLATFORM: linux/amd64
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "dev"'
+      changes:
+        - web/src/**/*
+        - web/package.json
+        - web/bun.lock
+        - controller/**/*
+        - middleware/**/*
+        - service/**/*
+        - model/**/*
+        - relay/**/*
+        - common/**/*
+        - go.mod
+        - go.sum
+        - Dockerfile
+        - .gitlab-ci.yml
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"'
+      changes:
+        - web/src/**/*
+        - web/package.json
+        - web/bun.lock
+        - controller/**/*
+        - middleware/**/*
+        - service/**/*
+        - model/**/*
+        - relay/**/*
+        - common/**/*
+        - go.mod
+        - go.sum
+        - Dockerfile
+        - .gitlab-ci.yml
+  before_script:
+    - docker info
+    - printf '%s' "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+  script:
+    - |
+      set -eu
+      repository="${CI_REGISTRY_IMAGE:?CI_REGISTRY_IMAGE is required}"
+      build_tag="${CI_COMMIT_SHA}-wallet-${CI_JOB_ID}"
+      if [ "$CI_COMMIT_BRANCH" = "main" ]; then
+        channel_tag=production
+      else
+        channel_tag=development
+      fi
+      docker build --pull --platform linux/amd64 \
+        --label "org.opencontainers.image.revision=$CI_COMMIT_SHA" \
+        --label "org.opencontainers.image.source=$CI_PROJECT_URL" \
+        -t "$repository:$build_tag" .
+      actual=$(docker image inspect --format '{{.Os}}/{{.Architecture}} {{index .Config.Labels "org.opencontainers.image.revision"}} {{index .Config.Labels "org.opencontainers.image.source"}}' "$repository:$build_tag")
+      test "$actual" = "linux/amd64 $CI_COMMIT_SHA $CI_PROJECT_URL"
+      docker push "$repository:$build_tag"
+      docker tag "$repository:$build_tag" "$repository:$channel_tag"
+      docker push "$repository:$channel_tag"
+      printf 'Published %s and %s\n' "$repository:$build_tag" "$repository:$channel_tag"

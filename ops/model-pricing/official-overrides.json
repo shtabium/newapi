@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-02",
+  "models": [
+    {
+      "provider": "openai",
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "status": "active",
+      "release_date": "2026-09-22",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "cost": {
+        "input": 0.1,
+        "output": 0.5,
+        "cache_read": 0.01,
+        "cache_write": 0.125,
+        "tiers": [
+          {
+            "input": 0.2,
+            "output": 0.75,
+            "cache_read": 0.02,
+            "cache_write": 0.25,
+            "tier": {
+              "type": "context",
+              "size": 272000
+            }
+          }
+        ],
+        "context_over_200k": {
+          "input": 0.2,
+          "output": 0.75,
+          "cache_read": 0.02,
+          "cache_write": 0.25
+        }
+      },
+      "classification": "expression",
+      "reason": "Official OpenAI token/cache/context-tier pricing, corroborated by the models.dev snapshot",
+      "expression": "len <= 272000 ? tier(\"standard\", p * 0.1 + c * 0.5 + cr * 0.01 + cc * 0.125) : tier(\"long_context\", p * 0.2 + c * 0.75 + cr * 0.02 + cc * 0.25)",
+      "official_sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "checked_at": "2026-11-02",
+          "notes": [
+            "Official OpenAI page: input $0.10, cached input $0.01, cache write $0.125 and output $0.50 per 1M tokens.",
+            "Official long-context rule: more than 272K input tokens charges 2x input and cache rates and 1.5x output for the full request."
+          ]
+        },
+        {
+          "url": "https://models.dev/api.json",
+          "checked_at": "2026-11-02",
+          "notes": [
+            "Current models.dev OpenAI entry corroborates the same standard and long-context rates."
+          ]
+        }
+      ],
+      "metadata": {
+        "description": "GPT-6 Luna. Independent exact model record with the current official OpenAI token/cache/context-tier tariff.",
+        "status": 1,
+        "name_rule": 0,
+        "sync_official": 0
+      }
+    },
+    {
+      "provider": "google",
+      "id": "gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "status": "active",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "cost": {
+        "input": 0.3,
+        "output": 2.5,
+        "cache_read": 0.03
+      },
+      "classification": "expression",
+      "reason": "official standard API price; all input modalities have the same rate",
+      "expression": "tier(\"standard\", p * 0.3 + c * 2.5 + cr * 0.03)",
+      "official_sources": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "checked_at": "2026-10-31",
+          "notes": [
+            "Standard paid tier, USD per 1M tokens. Audio/image/video input stays in p at the same price.",
+            "Output includes thinking. Explicit cache storage is $1 per 1M tokens per hour; storage and grounding charges are outside this token expression.",
+            "Batch, Flex, Priority and Contributor are separate service tiers."
+          ]
+        }
+      ]
+    },
+    {
+      "provider": "google",
+      "id": "gemini-3.1-flash-lite-preview",
+      "status": "retired",
+      "classification": "manual",
+      "reason": "Google shut down this exact API ID on 2026-05-25; use gemini-3.1-flash-lite after verifying channel mapping",
+      "expression": null,
+      "official_sources": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/deprecations",
+          "checked_at": "2026-10-31",
+          "notes": [
+            "Shutdown date 2026-05-25. A replacement tariff is not a current price for the retired ID."
+          ]
+        }
+      ],
+      "baseline": {
+        "expression": "tier(\"baseline_historical\", p * 0.25 + c * 1.5 + cr * 0.025 + ai * 0.5)",
+        "basis": "Historical Google model entry in models.dev; the exact preview ID is retired.",
+        "limitations": [
+          "Historical baseline only; importing a price does not restore the retired official endpoint.",
+          "Audio input $0.50/1M. Audio cache reads have a different price ($0.05/1M); the current engine has no separate audio cache variable, so this baseline requires text/image/video cache only.",
+          "Cache storage and grounding are separate charges."
+        ],
+        "source": {
+          "url": "https://models.dev/api.json",
+          "provider_entries": [
+            "google/gemini-3.1-flash-lite-preview"
+          ],
+          "snapshot_sha256": "9e7ca64557d71472f4bfaa5639861bc7534a84e7e550dabdbb3047a3f62952ec"
+        }
+      }
+    },
+    {
+      "provider": "moonshotai",
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "status": "active",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "cost": {
+        "input": 2,
+        "output": 10,
+        "cache_read": 0.2,
+        "cache_write": 2,
+        "cache_write_1h": 4
+      },
+      "classification": "expression",
+      "reason": "Official global USD standard tariff; cache-write TTL prices require corresponding upstream usage counters",
+      "expression": "tier(\"standard\", p * 2 + c * 10 + cr * 0.2 + cc * 2 + cc1h * 4)",
+      "reference_expression": "tier(\"standard\", p * 2 + c * 10 + cr * 0.2 + cc * 2 + cc1h * 4)",
+      "official_sources": [
+        {
+          "url": "https://platform.kimi.ai/docs/pricing/chat",
+          "checked_at": "2026-10-31",
+          "notes": [
+            "Global USD prices per 1M tokens; distinct from China/CNY and Kimi Code subscriptions.",
+            "Input $2, output $10, cache hit $0.20, 5m write $2, 1h write $4. Batch costs 60% of standard."
+          ]
+        },
+        {
+          "url": "https://platform.kimi.ai/docs/guide/context-caching",
+          "checked_at": "2026-10-31",
+          "notes": [
+            "Chat/Responses usage reports total cache_write_tokens; 5m/1h split is in Msh-Usage-Cache-Write-Tokens-5m and Msh-Usage-Cache-Write-Tokens-1h response headers.",
+            "Messages reports ephemeral_5m_input_tokens and ephemeral_1h_input_tokens. Cache hits, writes and uncached remainder are disjoint.",
+            "TTL is locked at first write; do not infer charged TTL solely from the current request parameter."
+          ]
+        }
+      ],
+      "baseline": {
+        "expression": "tier(\"baseline_5m_cache\", p * 2 + c * 10 + cr * 0.2 + cc * 2 + cc1h * 4)",
+        "basis": "Official global USD standard tariff with default 5m cache writes; includes 1h writes only when the upstream usage exposes them in cc1h.",
+        "limitations": [
+          "Chat/Responses must use 5m writes. The current adapter does not normalize the Kimi 1h response headers; 1h writes would otherwise be undercharged.",
+          "Messages usage with explicit ephemeral_1h_input_tokens can price cc1h at $4.",
+          "Do not infer applied TTL from a request parameter: the upstream can retain an existing cache TTL."
+        ]
+      },
+      "pricing_limitations": [
+        "The tariff includes 5m and 1h cache writes. Current NewAPI does not normalize Kimi Chat/Responses Msh-Usage cache-write TTL headers; 1h writes cannot be accounted for exactly on those protocols.",
+        "Messages usage with explicit 5m/1h counters can be priced separately. Creating metadata and pricing does not add missing cache usage extraction."
+      ],
+      "metadata": {
+        "description": "Kimi K3.1 Pro. Official global USD standard token tariff; exact cache-write billing requires upstream usage counters including TTL.",
+        "status": 1,
+        "name_rule": 0,
+        "sync_official": 0
+      }
+    },
+    {
+      "provider": "deepseek",
+      "id": "deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "status": "active",
+      "classification": "expression",
+      "reason": "Independent upstream model ID supplied by the operator; official DeepSeek V4.1 Flash tariff used as the requested baseline",
+      "expression": "weekday(\"Asia/Shanghai\") >= 1 && weekday(\"Asia/Shanghai\") <= 5 && ((hour(\"Asia/Shanghai\") >= 9 && hour(\"Asia/Shanghai\") < 12) || (hour(\"Asia/Shanghai\") >= 14 && hour(\"Asia/Shanghai\") < 18)) ? tier(\"peak\", p * 0.3 + cr * 0.006 + c * 1.2) : tier(\"off_peak\", p * 0.15 + cr * 0.003 + c * 0.6)",
+      "official_model_id": "deepseek-flash",
+      "reference_cost": {
+        "off_peak": {
+          "input": 0.15,
+          "output": 0.6,
+          "cache_read": 0.003
+        },
+        "peak": {
+          "input": 0.3,
+          "output": 1.2,
+          "cache_read": 0.006
+        }
+      },
+      "official_sources": [
+        {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "checked_at": "2026-10-31",
+          "notes": [
+            "DeepSeek-V4.1-Flash-1017 uses model=deepseek-flash.",
+            "Peak Monday-Friday 01:00-04:00 and 06:00-10:00 UTC, excluding Chinese public holidays; all other hours are off-peak.",
+            "Documented legacy aliases: deepseek-v4-flash and deepseek-v4-flash-vision-exp.",
+            "NewAPI built-in pricing currently omits Chinese public holiday exceptions."
+          ]
+        }
+      ],
+      "cost": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.006
+      },
+      "baseline": {
+        "expression": "weekday(\"Asia/Shanghai\") >= 1 && weekday(\"Asia/Shanghai\") <= 5 && ((hour(\"Asia/Shanghai\") >= 9 && hour(\"Asia/Shanghai\") < 12) || (hour(\"Asia/Shanghai\") >= 14 && hour(\"Asia/Shanghai\") < 18)) ? tier(\"peak\", p * 0.3 + cr * 0.006 + c * 1.2) : tier(\"off_peak\", p * 0.15 + cr * 0.003 + c * 0.6)",
+        "basis": "Official DeepSeek V4.1 Flash tariff assigned to the independent upstream ID without rewriting requests.",
+        "limitations": [
+          "Chinese public-holiday off-peak exceptions are not implemented.",
+          "No channel model_mapping is required or created. Upstream receives deepseek-v4.1-flash unchanged."
+        ]
+      },
+      "pricing_limitations": [
+        "Official DeepSeek V4.1 Flash prices are assigned to independent upstream ID deepseek-v4.1-flash; the reseller can charge different rates.",
+        "Peak/off-peak windows are implemented; Chinese public-holiday exceptions are not implemented."
+      ],
+      "metadata": {
+        "description": "DeepSeek V4.1 Flash. Independent upstream ID; official DeepSeek V4.1 Flash token tariff used as baseline.",
+        "status": 1,
+        "name_rule": 0,
+        "sync_official": 0
+      }
+    },
+    {
+      "provider": "xai",
+      "id": "grok-4",
+      "name": "Grok 4 (unverified current alias)",
+      "status": "unverified",
+      "classification": "manual",
+      "reason": "original Grok 4 release retired; current exact grok-4 alias target is not confirmed; do not import historical pricing as current",
+      "expression": null,
+      "official_sources": [
+        {
+          "url": "https://docs.x.ai/developers/migration/may-15-retirement",
+          "checked_at": "2026-10-31",
+          "notes": [
+            "grok-4-0709 redirects to grok-4.3 since 2026-05-15 at 12:00 PM PT and uses replacement pricing.",
+            "The notice names grok-4-0709, not the exact grok-4 ID. Verify upstream mapping."
+          ]
+        },
+        {
+          "url": "https://docs.x.ai/developers/models/grok-4.3.md",
+          "checked_at": "2026-10-31",
+          "notes": [
+            "Reference replacement standard prices: below 200000 input tokens, input/cache/output $1.25/$0.20/$2.50; at or above 200000 $2.50/$0.40/$5.00.",
+            "These are grok-4.3 prices, not an assumed tariff for grok-4."
+          ]
+        }
+      ],
+      "cost": {
+        "input": 3,
+        "output": 15,
+        "cache_read": 0.75
+      },
+      "baseline": {
+        "expression": "tier(\"baseline_original\", p * 3 + c * 15 + cr * 0.75)",
+        "basis": "Original Grok 4 tariff retained in models.dev (llmgateway and helicone); historical, not the current price of the redirected xAI release.",
+        "limitations": [
+          "The exact grok-4 alias is not confirmed in current xAI docs. Do not call this a current direct-xAI quote.",
+          "If upstream serves grok-4.3, its own context-tiered prices apply instead."
+        ],
+        "source": {
+          "url": "https://models.dev/api.json",
+          "provider_entries": [
+            "llmgateway/grok-4",
+            "helicone/grok-4"
+          ],
+          "snapshot_sha256": "9e7ca64557d71472f4bfaa5639861bc7534a84e7e550dabdbb3047a3f62952ec"
+        }
+      }
+    }
+  ]
+}

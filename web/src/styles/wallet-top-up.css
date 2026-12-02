@@ -1,0 +1,570 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+
+.wallet-top-up {
+  --top-up-surface: color-mix(in srgb, var(--foreground) 5%, var(--card));
+  --top-up-hover: color-mix(in srgb, var(--foreground) 12%, var(--card));
+  --top-up-success: #286a46;
+  --top-up-warning: #88602a;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px;
+  color: var(--card-foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  container-type: inline-size;
+  scroll-margin-top: 16px;
+}
+
+.dark .wallet-top-up {
+  --top-up-success: #83cfa5;
+  --top-up-warning: #e5bc86;
+}
+
+.wallet-top-up-header,
+.wallet-top-up-history-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.wallet-top-up-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.wallet-top-up-header button {
+  border-radius: 999px;
+  color: var(--muted-foreground);
+}
+
+.wallet-top-up-amounts,
+.wallet-top-up-presets,
+.wallet-top-up-history {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wallet-top-up-presets {
+  gap: 7px;
+}
+
+.wallet-top-up-amounts p,
+.wallet-top-up-note,
+.wallet-top-up-status-card p,
+.wallet-top-up-totals dt,
+.wallet-top-up-history dt {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.wallet-top-up-amounts .wallet-top-up-method {
+  font-weight: 600;
+}
+
+.wallet-top-up-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wallet-top-up-methods label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 10px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.wallet-top-up-methods label:has([data-checked]) {
+  color: var(--foreground);
+  background: var(--top-up-surface);
+}
+
+.wallet-top-up-input {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  gap: 8px;
+  padding: 5px 12px;
+  background: var(--top-up-surface);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: text;
+  font-size: 13px;
+}
+
+.wallet-top-up-input:focus-within {
+  border-color: var(--muted-foreground);
+}
+
+.wallet-top-up-input:has([aria-invalid='true']) {
+  border-color: var(--destructive);
+}
+
+.wallet-top-up-amounts .wallet-top-up-invalid {
+  color: var(--destructive);
+}
+
+.wallet-top-up-input input,
+.wallet-top-up-input input:focus-visible {
+  appearance: none;
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  outline: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--foreground);
+  text-align: end;
+  font-size: 21px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.wallet-top-up-input > :last-child {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.wallet-top-up-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wallet-top-up-preset {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 5px;
+  height: auto;
+  min-height: 68px;
+  min-width: 0;
+  padding: 7px 5px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  color: var(--foreground);
+  background: var(--top-up-surface);
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.wallet-top-up-preset:hover,
+.wallet-top-up-preset[aria-pressed='true'] {
+  background: var(--top-up-hover);
+}
+
+.wallet-top-up-preset[aria-pressed='true'] {
+  border-color: var(--muted-foreground);
+  font-weight: 650;
+}
+
+.wallet-top-up-preset-values {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0 5px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.wallet-top-up-preset strong {
+  color: var(--foreground);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.wallet-top-up-badge,
+.wallet-top-up-bonus {
+  color: var(--top-up-success);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.wallet-top-up-badge {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--top-up-success) 14%, transparent);
+  font-size: 11px;
+}
+
+.wallet-top-up-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: var(--top-up-surface);
+}
+
+.wallet-top-up-totals dd {
+  margin: 4px 0 0;
+  color: var(--foreground);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  animation: wallet-top-up-number 180ms ease-out;
+}
+
+.wallet-top-up-bonus {
+  min-height: 18px;
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.wallet-top-up-bonus[data-empty='true'] {
+  visibility: hidden;
+}
+
+.wallet-top-up-totals [data-previous] :is(dd, .wallet-top-up-bonus) {
+  opacity: 0.7;
+}
+
+@keyframes wallet-top-up-number {
+  from {
+    opacity: 0.65;
+    transform: translateY(1px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallet-top-up-totals dd {
+    animation: none;
+  }
+}
+
+.wallet-top-up-consent {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-height: 20px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.wallet-top-up-consent a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wallet-top-up-consent [data-slot='checkbox'] {
+  width: 18px;
+  height: 18px;
+  border-color: var(--muted-foreground);
+  border-radius: 5px;
+  background: var(--top-up-surface);
+}
+
+.wallet-top-up-consent [data-slot='checkbox'][data-checked] {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.wallet-top-up-terms label {
+  display: inline;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.wallet-top-up-note {
+  margin-top: -6px;
+}
+
+.wallet-top-up-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wallet-top-up-actions > :last-child {
+  min-width: min(100%, 48%);
+  height: auto;
+  min-height: 38px;
+  text-align: center;
+  white-space: normal;
+  border-radius: 999px;
+  color: var(--background);
+  background: var(--foreground);
+}
+
+.wallet-top-up-actions > :last-child:hover {
+  background: color-mix(in srgb, var(--foreground) 85%, var(--card));
+}
+
+.wallet-top-up-status {
+  display: grid;
+  gap: 14px;
+  align-content: center;
+  min-height: clamp(260px, 41vh, 370px);
+}
+
+.wallet-top-up-status .wallet-top-up-actions {
+  margin-top: 4px;
+}
+
+.wallet-top-up-progress {
+  display: flex;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.wallet-top-up-progress li {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wallet-top-up-progress li:last-child {
+  flex: 0 1 auto;
+}
+
+.wallet-top-up-progress li:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  min-width: 4px;
+  height: 1px;
+  margin-inline: 4px;
+  background: var(--border);
+}
+
+.wallet-top-up-progress li span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.wallet-top-up-progress li[aria-current='step'] {
+  color: var(--foreground);
+}
+
+.wallet-top-up-progress li[aria-current='step'] span {
+  color: var(--background);
+  background: var(--foreground);
+}
+
+.wallet-top-up-progress li span[data-complete='true'] {
+  color: var(--top-up-success);
+  background: transparent;
+  border-color: color-mix(in srgb, var(--top-up-success) 36%, transparent);
+}
+
+.wallet-top-up-progress svg {
+  width: 12px;
+  height: 12px;
+}
+
+.wallet-top-up-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.wallet-top-up-status-card > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wallet-top-up-status-card h3 {
+  margin: 0 0 3px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.wallet-top-up-status-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--top-up-surface);
+}
+
+.wallet-top-up-status-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.wallet-top-up-status-card[data-tone='success'] .wallet-top-up-status-icon {
+  color: var(--top-up-success);
+  background: color-mix(in srgb, var(--top-up-success) 12%, transparent);
+}
+
+.wallet-top-up-status-card[data-tone='warning'] .wallet-top-up-status-icon {
+  color: var(--top-up-warning);
+  background: color-mix(in srgb, var(--top-up-warning) 12%, transparent);
+}
+
+.wallet-top-up-candidate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  justify-content: stretch;
+  gap: 3px 12px;
+  height: auto;
+  min-width: 0;
+  padding: 10px 12px;
+  text-align: start;
+  white-space: normal;
+  border-radius: 12px;
+  background: var(--top-up-surface);
+}
+
+.wallet-top-up-candidate > :last-child {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.wallet-top-up-candidate time,
+.wallet-top-up-history time {
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.wallet-top-up-history article {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--top-up-surface);
+}
+
+.wallet-top-up-history-meta {
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.wallet-top-up-history-meta [data-state='applied'] {
+  color: var(--top-up-success);
+}
+.wallet-top-up-history-meta [data-state='pending'] {
+  color: var(--top-up-warning);
+}
+
+.wallet-top-up-history dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wallet-top-up-history dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.wallet-top-up-history button {
+  justify-self: start;
+  border-radius: 999px;
+}
+
+@container (max-width: 520px) {
+  .wallet-top-up-preset-values {
+    display: grid;
+    gap: 2px;
+  }
+  .wallet-top-up-preset-values [aria-hidden] {
+    display: none;
+  }
+}
+
+@container (max-width: 390px) {
+  .wallet-top-up-preset-grid {
+    gap: 6px;
+  }
+  .wallet-top-up-preset strong {
+    font-size: 14px;
+  }
+  .wallet-top-up-badge {
+    padding-inline: 4px;
+    font-size: 10px;
+  }
+  .wallet-top-up-totals {
+    padding: 12px;
+    gap: 10px;
+  }
+  .wallet-top-up-totals dd {
+    font-size: 17px;
+  }
+  .wallet-top-up-actions > :last-child {
+    width: 100%;
+  }
+  .wallet-top-up-status-card {
+    padding: 10px;
+    gap: 8px;
+  }
+  .wallet-top-up-status-card h3 {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wallet-top-up {
+    padding: 14px;
+  }
+}

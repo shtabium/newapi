@@ -1,0 +1,3674 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-02T00:09:29.694Z",
+  "source": {
+    "name": "models.dev",
+    "url": "https://models.dev/api.json",
+    "snapshot_sha256": "e2f6c962cbf6fee3086331348a521fd031e7d63755a6687cb1440db9f2808409",
+    "official_overrides": {
+      "checked_at": "2026-11-02",
+      "sha256": "808197fd0dd9a770892b393d041d7b825fd651f05c40e030800e30d84398bfb6",
+      "urls": [
+        "https://developers.openai.com/api/docs/models/gpt-6-luna",
+        "https://models.dev/api.json",
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://ai.google.dev/gemini-api/docs/deprecations",
+        "https://platform.kimi.ai/docs/pricing/chat",
+        "https://platform.kimi.ai/docs/guide/context-caching",
+        "https://api-docs.deepseek.com/quick_start/pricing/",
+        "https://docs.x.ai/developers/migration/may-15-retirement",
+        "https://docs.x.ai/developers/models/grok-4.3.md"
+      ]
+    },
+    "provider_docs": {
+      "openai": "https://platform.openai.com/docs/models",
+      "anthropic": "https://docs.anthropic.com/en/docs/about-claude/models",
+      "google": "https://ai.google.dev/gemini-api/docs/models",
+      "deepseek": "https://api-docs.deepseek.com/quick_start/pricing",
+      "xai": "https://docs.x.ai/docs/models",
+      "moonshotai": "https://platform.kimi.ai/docs/pricing/chat"
+    },
+    "units": "USD per 1M tokens where supplied by source",
+    "caveats": [
+      "Provider identity is preserved; do not choose the cheapest price across providers.",
+      "Non-token modalities and request/storage/session prices are excluded from automatic import.",
+      "Per-model official_sources supersede models.dev for explicitly reviewed entries.",
+      "The catalog is a source snapshot. Re-run the generator before a later production update."
+    ]
+  },
+  "providers": {
+    "openai": {
+      "name": "OpenAI",
+      "models": [
+        {
+          "id": "chatgpt-image-latest",
+          "name": "chatgpt-image-latest",
+          "status": "deprecated",
+          "release_date": "2025-12-16",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text",
+              "image"
+            ]
+          },
+          "cost": null,
+          "classification": "manual",
+          "reason": "missing or non-token pricing",
+          "expression": null
+        },
+        {
+          "id": "gpt-3.5-turbo",
+          "name": "GPT-3.5-turbo",
+          "status": "deprecated",
+          "release_date": "2023-03-01",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.5,
+            "output": 1.5,
+            "cache_read": 0
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 0.5 + c * 1.5 + cr * 0)"
+        },
+        {
+          "id": "gpt-4",
+          "name": "GPT-4",
+          "status": "deprecated",
+          "release_date": "2023-11-06",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 30,
+            "output": 60
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 30 + c * 60)"
+        },
+        {
+          "id": "gpt-4-turbo",
+          "name": "GPT-4 Turbo",
+          "status": "deprecated",
+          "release_date": "2023-11-06",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 10,
+            "output": 30
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 10 + c * 30)"
+        },
+        {
+          "id": "gpt-4.1",
+          "name": "GPT-4.1",
+          "status": "active",
+          "release_date": "2025-04-14",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 8,
+            "cache_read": 0.5
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 2 + c * 8 + cr * 0.5)"
+        },
+        {
+          "id": "gpt-4.1-mini",
+          "name": "GPT-4.1 mini",
+          "status": "active",
+          "release_date": "2025-04-14",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.4,
+            "output": 1.6,
+            "cache_read": 0.1
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 0.4 + c * 1.6 + cr * 0.1)"
+        },
+        {
+          "id": "gpt-4.1-nano",
+          "name": "GPT-4.1 nano",
+          "status": "deprecated",
+          "release_date": "2025-04-14",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.4,
+            "cache_read": 0.025
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 0.1 + c * 0.4 + cr * 0.025)"
+        },
+        {
+          "id": "gpt-4o",
+          "name": "GPT-4o",
+          "status": "active",
+          "release_date": "2024-05-13",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.5,
+            "output": 10,
+            "cache_read": 1.25
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 2.5 + c * 10 + cr * 1.25)"
+        },
+        {
+          "id": "gpt-4o-2024-05-13",
+          "name": "GPT-4o (2024-05-13)",
+          "status": "deprecated",
+          "release_date": "2024-05-13",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 5,
+            "output": 15
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 5 + c * 15)"
+        },
+        {
+          "id": "gpt-4o-2024-08-06",
+          "name": "GPT-4o (2024-08-06)",
+          "status": "active",
+          "release_date": "2024-08-06",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.5,
+            "output": 10,
+            "cache_read": 1.25
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 2.5 + c * 10 + cr * 1.25)"
+        },
+        {
+          "id": "gpt-4o-2024-11-20",
+          "name": "GPT-4o (2024-11-20)",
+          "status": "active",
+          "release_date": "2024-11-20",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.5,
+            "output": 10,
+            "cache_read": 1.25
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 2.5 + c * 10 + cr * 1.25)"
+        },
+        {
+          "id": "gpt-4o-mini",
+          "name": "GPT-4o mini",
+          "status": "active",
+          "release_date": "2024-07-18",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "cache_read": 0.075
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 0.15 + c * 0.6 + cr * 0.075)"
+        },
+        {
+          "id": "gpt-5",
+          "name": "GPT-5",
+          "status": "active",
+          "release_date": "2025-08-07",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.25,
+            "output": 10,
+            "cache_read": 0.125
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 1.25 + c * 10 + cr * 0.125)"
+        },
+        {
+          "id": "gpt-5-mini",
+          "name": "GPT-5 Mini",
+          "status": "active",
+          "release_date": "2025-08-07",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.25,
+            "output": 2,
+            "cache_read": 0.025
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 0.25 + c * 2 + cr * 0.025)"
+        },
+        {
+          "id": "gpt-5-nano",
+          "name": "GPT-5 Nano",
+          "status": "active",
+          "release_date": "2025-08-07",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.05,
+            "output": 0.4,
+            "cache_read": 0.005
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 0.05 + c * 0.4 + cr * 0.005)"
+        },
+        {
+          "id": "gpt-5-pro",
+          "name": "GPT-5 Pro",
+          "status": "active",
+          "release_date": "2025-10-06",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 15,
+            "output": 120
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 15 + c * 120)"
+        },
+        {
+          "id": "gpt-5.1",
+          "name": "GPT-5.1",
+          "status": "active",
+          "release_date": "2025-11-13",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.25,
+            "output": 10,
+            "cache_read": 0.125
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 1.25 + c * 10 + cr * 0.125)"
+        },
+        {
+          "id": "gpt-5.2",
+          "name": "GPT-5.2",
+          "status": "active",
+          "release_date": "2025-12-11",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.75,
+            "output": 14,
+            "cache_read": 0.175
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 1.75 + c * 14 + cr * 0.175)"
+        },
+        {
+          "id": "gpt-5.2-pro",
+          "name": "GPT-5.2 Pro",
+          "status": "active",
+          "release_date": "2025-12-11",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 21,
+            "output": 168
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 21 + c * 168)"
+        },
+        {
+          "id": "gpt-5.3-codex",
+          "name": "GPT-5.3 Codex",
+          "status": "active",
+          "release_date": "2026-02-05",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.75,
+            "output": 14,
+            "cache_read": 0.175
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 1.75 + c * 14 + cr * 0.175)"
+        },
+        {
+          "id": "gpt-5.3-codex-spark",
+          "name": "GPT-5.3 Codex Spark",
+          "status": "active",
+          "release_date": "2026-02-05",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.75,
+            "output": 14,
+            "cache_read": 0.175
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 1.75 + c * 14 + cr * 0.175)"
+        },
+        {
+          "id": "gpt-5.4",
+          "name": "GPT-5.4",
+          "status": "active",
+          "release_date": "2026-03-05",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2.5,
+            "output": 15,
+            "cache_read": 0.25,
+            "tiers": [
+              {
+                "input": 5,
+                "output": 22.5,
+                "cache_read": 0.5,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 5,
+              "output": 22.5,
+              "cache_read": 0.5
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 272000 ? tier(\"standard\", p * 2.5 + c * 15 + cr * 0.25) : tier(\"long_context\", p * 5 + c * 22.5 + cr * 0.5)"
+        },
+        {
+          "id": "gpt-5.4-mini",
+          "name": "GPT-5.4 mini",
+          "status": "active",
+          "release_date": "2026-03-17",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.75,
+            "output": 4.5,
+            "cache_read": 0.075
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 0.75 + c * 4.5 + cr * 0.075)"
+        },
+        {
+          "id": "gpt-5.4-nano",
+          "name": "GPT-5.4 nano",
+          "status": "active",
+          "release_date": "2026-03-17",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.2,
+            "output": 1.25,
+            "cache_read": 0.02
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 0.2 + c * 1.25 + cr * 0.02)"
+        },
+        {
+          "id": "gpt-5.4-pro",
+          "name": "GPT-5.4 Pro",
+          "status": "active",
+          "release_date": "2026-03-05",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 30,
+            "output": 180,
+            "tiers": [
+              {
+                "input": 60,
+                "output": 270,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 60,
+              "output": 270
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 272000 ? tier(\"standard\", p * 30 + c * 180) : tier(\"long_context\", p * 60 + c * 270)"
+        },
+        {
+          "id": "gpt-5.5",
+          "name": "GPT-5.5",
+          "status": "active",
+          "release_date": "2026-04-23",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 5,
+            "output": 30,
+            "cache_read": 0.5,
+            "tiers": [
+              {
+                "input": 10,
+                "output": 45,
+                "cache_read": 1,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 10,
+              "output": 45,
+              "cache_read": 1
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 272000 ? tier(\"standard\", p * 5 + c * 30 + cr * 0.5) : tier(\"long_context\", p * 10 + c * 45 + cr * 1)"
+        },
+        {
+          "id": "gpt-5.5-pro",
+          "name": "GPT-5.5 Pro",
+          "status": "active",
+          "release_date": "2026-04-23",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 30,
+            "output": 180,
+            "tiers": [
+              {
+                "input": 60,
+                "output": 270,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 60,
+              "output": 270
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 272000 ? tier(\"standard\", p * 30 + c * 180) : tier(\"long_context\", p * 60 + c * 270)"
+        },
+        {
+          "id": "gpt-5.6",
+          "name": "GPT-5.6",
+          "status": "active",
+          "release_date": "2026-07-09",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cache_read": 0.4,
+            "cache_write": 5,
+            "tiers": [
+              {
+                "input": 8,
+                "output": 30,
+                "cache_read": 0.8,
+                "cache_write": 10,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 8,
+              "output": 30,
+              "cache_read": 0.8,
+              "cache_write": 10
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 272000 ? tier(\"standard\", p * 4 + c * 20 + cr * 0.4 + cc * 5) : tier(\"long_context\", p * 8 + c * 30 + cr * 0.8 + cc * 10)"
+        },
+        {
+          "id": "gpt-5.6-luna",
+          "name": "GPT-5.6 Luna",
+          "status": "active",
+          "release_date": "2026-07-09",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.2,
+            "output": 1.2,
+            "cache_read": 0.02,
+            "cache_write": 0.25,
+            "tiers": [
+              {
+                "input": 0.4,
+                "output": 1.8,
+                "cache_read": 0.04,
+                "cache_write": 0.5,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 0.4,
+              "output": 1.8,
+              "cache_read": 0.04,
+              "cache_write": 0.5
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 272000 ? tier(\"standard\", p * 0.2 + c * 1.2 + cr * 0.02 + cc * 0.25) : tier(\"long_context\", p * 0.4 + c * 1.8 + cr * 0.04 + cc * 0.5)"
+        },
+        {
+          "id": "gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "status": "active",
+          "release_date": "2026-07-09",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cache_read": 0.4,
+            "cache_write": 5,
+            "tiers": [
+              {
+                "input": 8,
+                "output": 30,
+                "cache_read": 0.8,
+                "cache_write": 10,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 8,
+              "output": 30,
+              "cache_read": 0.8,
+              "cache_write": 10
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 272000 ? tier(\"standard\", p * 4 + c * 20 + cr * 0.4 + cc * 5) : tier(\"long_context\", p * 8 + c * 30 + cr * 0.8 + cc * 10)"
+        },
+        {
+          "id": "gpt-5.6-terra",
+          "name": "GPT-5.6 Terra",
+          "status": "active",
+          "release_date": "2026-07-09",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 12,
+            "cache_read": 0.2,
+            "cache_write": 2.5,
+            "tiers": [
+              {
+                "input": 4,
+                "output": 18,
+                "cache_read": 0.4,
+                "cache_write": 5,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 4,
+              "output": 18,
+              "cache_read": 0.4,
+              "cache_write": 5
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 272000 ? tier(\"standard\", p * 2 + c * 12 + cr * 0.2 + cc * 2.5) : tier(\"long_context\", p * 4 + c * 18 + cr * 0.4 + cc * 5)"
+        },
+        {
+          "id": "gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "status": "active",
+          "release_date": "2026-09-04",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 10,
+            "output": 50,
+            "cache_read": 1,
+            "cache_write": 12.5,
+            "tiers": [
+              {
+                "input": 20,
+                "output": 75,
+                "cache_read": 2,
+                "cache_write": 25,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 20,
+              "output": 75,
+              "cache_read": 2,
+              "cache_write": 25
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 272000 ? tier(\"standard\", p * 10 + c * 50 + cr * 1 + cc * 12.5) : tier(\"long_context\", p * 20 + c * 75 + cr * 2 + cc * 25)"
+        },
+        {
+          "id": "gpt-6-luna",
+          "name": "GPT-6 Luna",
+          "status": "active",
+          "release_date": "2026-09-22",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.5,
+            "cache_read": 0.01,
+            "cache_write": 0.125,
+            "tiers": [
+              {
+                "input": 0.2,
+                "output": 0.75,
+                "cache_read": 0.02,
+                "cache_write": 0.25,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 0.2,
+              "output": 0.75,
+              "cache_read": 0.02,
+              "cache_write": 0.25
+            }
+          },
+          "classification": "expression",
+          "reason": "Official OpenAI token/cache/context-tier pricing, corroborated by the models.dev snapshot",
+          "expression": "len <= 272000 ? tier(\"standard\", p * 0.1 + c * 0.5 + cr * 0.01 + cc * 0.125) : tier(\"long_context\", p * 0.2 + c * 0.75 + cr * 0.02 + cc * 0.25)",
+          "official_sources": [
+            {
+              "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+              "checked_at": "2026-11-02",
+              "notes": [
+                "Official OpenAI page: input $0.10, cached input $0.01, cache write $0.125 and output $0.50 per 1M tokens.",
+                "Official long-context rule: more than 272K input tokens charges 2x input and cache rates and 1.5x output for the full request."
+              ]
+            },
+            {
+              "url": "https://models.dev/api.json",
+              "checked_at": "2026-11-02",
+              "notes": [
+                "Current models.dev OpenAI entry corroborates the same standard and long-context rates."
+              ]
+            }
+          ],
+          "metadata": {
+            "description": "GPT-6 Luna. Independent exact model record with the current official OpenAI token/cache/context-tier tariff.",
+            "status": 1,
+            "name_rule": 0,
+            "sync_official": 0
+          }
+        },
+        {
+          "id": "gpt-6-sol",
+          "name": "GPT-6 Sol",
+          "status": "active",
+          "release_date": "2026-09-22",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cache_read": 0.2,
+            "cache_write": 2.5,
+            "tiers": [
+              {
+                "input": 4,
+                "output": 15,
+                "cache_read": 0.4,
+                "cache_write": 5,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 4,
+              "output": 15,
+              "cache_read": 0.4,
+              "cache_write": 5
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.2 + cc * 2.5) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.4 + cc * 5)"
+        },
+        {
+          "id": "gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "status": "active",
+          "release_date": "2026-09-29",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cache_read": 0.1,
+            "cache_write": 2.5,
+            "tiers": [
+              {
+                "input": 4,
+                "output": 15,
+                "cache_read": 0.2,
+                "cache_write": 5,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 4,
+              "output": 15,
+              "cache_read": 0.2,
+              "cache_write": 5
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.1 + cc * 2.5) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.2 + cc * 5)"
+        },
+        {
+          "id": "gpt-6.1-terra",
+          "name": "GPT-6.1 Terra",
+          "status": "active",
+          "release_date": "2026-10-26",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1,
+            "output": 5,
+            "cache_read": 0.05,
+            "cache_write": 1.25,
+            "tiers": [
+              {
+                "input": 2,
+                "output": 7.5,
+                "cache_read": 0.1,
+                "cache_write": 2.5,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 2,
+              "output": 7.5,
+              "cache_read": 0.1,
+              "cache_write": 2.5
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 272000 ? tier(\"standard\", p * 1 + c * 5 + cr * 0.05 + cc * 1.25) : tier(\"long_context\", p * 2 + c * 7.5 + cr * 0.1 + cc * 2.5)"
+        },
+        {
+          "id": "gpt-daybreak-blue-latest",
+          "name": "Daybreak Blue",
+          "status": "active",
+          "release_date": "2026-08-07",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cache_read": 0.4,
+            "cache_write": 5,
+            "tiers": [
+              {
+                "input": 8,
+                "output": 30,
+                "cache_read": 0.8,
+                "cache_write": 10,
+                "tier": {
+                  "type": "context",
+                  "size": 272000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 8,
+              "output": 30,
+              "cache_read": 0.8,
+              "cache_write": 10
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 272000 ? tier(\"standard\", p * 4 + c * 20 + cr * 0.4 + cc * 5) : tier(\"long_context\", p * 8 + c * 30 + cr * 0.8 + cc * 10)"
+        },
+        {
+          "id": "gpt-daybreak-red-latest",
+          "name": "Daybreak Red",
+          "status": "active",
+          "release_date": "2026-08-07",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 12.5,
+            "output": 75,
+            "cache_read": 1.25,
+            "cache_write": 15.625
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 12.5 + c * 75 + cr * 1.25 + cc * 15.625)"
+        },
+        {
+          "id": "gpt-image-1-mini",
+          "name": "gpt-image-1-mini",
+          "status": "deprecated",
+          "release_date": "2025-09-26",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text",
+              "image"
+            ]
+          },
+          "cost": null,
+          "classification": "manual",
+          "reason": "missing or non-token pricing",
+          "expression": null
+        },
+        {
+          "id": "gpt-image-1.5",
+          "name": "gpt-image-1.5",
+          "status": "deprecated",
+          "release_date": "2025-11-25",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text",
+              "image"
+            ]
+          },
+          "cost": null,
+          "classification": "manual",
+          "reason": "missing or non-token pricing",
+          "expression": null
+        },
+        {
+          "id": "gpt-image-2",
+          "name": "gpt-image-2",
+          "status": "active",
+          "release_date": "2026-04-21",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "image"
+            ]
+          },
+          "cost": {
+            "input": 5,
+            "output": 30,
+            "cache_read": 1.25
+          },
+          "classification": "manual",
+          "reason": "image/video/audio output or per-unit semantics require manual pricing",
+          "expression": null
+        },
+        {
+          "id": "gpt-realtime-2.1",
+          "name": "GPT-Realtime-2.1",
+          "status": "active",
+          "release_date": "2026-07-06",
+          "modalities": {
+            "input": [
+              "text",
+              "audio",
+              "image"
+            ],
+            "output": [
+              "text",
+              "audio"
+            ]
+          },
+          "cost": {
+            "input": 4,
+            "output": 24,
+            "cache_read": 0.4,
+            "input_audio": 32,
+            "output_audio": 64
+          },
+          "classification": "expression",
+          "reason": "token/audio/cache pricing",
+          "expression": "tier(\"standard\", p * 4 + c * 24 + cr * 0.4 + ai * 32 + ao * 64)"
+        },
+        {
+          "id": "o1",
+          "name": "o1",
+          "status": "deprecated",
+          "release_date": "2024-12-05",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 15,
+            "output": 60,
+            "cache_read": 7.5
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 15 + c * 60 + cr * 7.5)"
+        },
+        {
+          "id": "o1-pro",
+          "name": "o1-pro",
+          "status": "deprecated",
+          "release_date": "2025-03-19",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 150,
+            "output": 600
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 150 + c * 600)"
+        },
+        {
+          "id": "o3",
+          "name": "o3",
+          "status": "active",
+          "release_date": "2025-04-16",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 8,
+            "cache_read": 0.5
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 2 + c * 8 + cr * 0.5)"
+        },
+        {
+          "id": "o3-mini",
+          "name": "o3-mini",
+          "status": "deprecated",
+          "release_date": "2024-12-20",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.1,
+            "output": 4.4,
+            "cache_read": 0.55
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 1.1 + c * 4.4 + cr * 0.55)"
+        },
+        {
+          "id": "o3-pro",
+          "name": "o3-pro",
+          "status": "active",
+          "release_date": "2025-06-10",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 20,
+            "output": 80
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 20 + c * 80)"
+        },
+        {
+          "id": "o4-mini",
+          "name": "o4-mini",
+          "status": "deprecated",
+          "release_date": "2025-04-16",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.1,
+            "output": 4.4,
+            "cache_read": 0.275
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 1.1 + c * 4.4 + cr * 0.275)"
+        },
+        {
+          "id": "text-embedding-3-large",
+          "name": "text-embedding-3-large",
+          "status": "active",
+          "release_date": "2024-01-25",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.13,
+            "output": 0
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 0.13 + c * 0)"
+        },
+        {
+          "id": "text-embedding-3-small",
+          "name": "text-embedding-3-small",
+          "status": "active",
+          "release_date": "2024-01-25",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.02,
+            "output": 0
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 0.02 + c * 0)"
+        },
+        {
+          "id": "text-embedding-ada-002",
+          "name": "text-embedding-ada-002",
+          "status": "active",
+          "release_date": "2022-12-15",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 0.1 + c * 0)"
+        }
+      ]
+    },
+    "anthropic": {
+      "name": "Anthropic",
+      "models": [
+        {
+          "id": "claude-fable-5",
+          "name": "Claude Fable 5",
+          "status": "active",
+          "release_date": "2026-06-07",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 10,
+            "output": 50,
+            "cache_read": 1,
+            "cache_write": 12.5
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 10 + c * 50 + cr * 1 + cc * 12.5)"
+        },
+        {
+          "id": "claude-fable-5-1",
+          "name": "Claude Fable 5.1",
+          "status": "active",
+          "release_date": "2026-09-01",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 10,
+            "output": 50,
+            "cache_read": 0.25,
+            "cache_write": 12.5
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 10 + c * 50 + cr * 0.25 + cc * 12.5)"
+        },
+        {
+          "id": "claude-haiku-4-5",
+          "name": "Claude Haiku 4.5 (latest)",
+          "status": "active",
+          "release_date": "2025-10-15",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1,
+            "output": 5,
+            "cache_read": 0.1,
+            "cache_write": 1.25
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 1 + c * 5 + cr * 0.1 + cc * 1.25)"
+        },
+        {
+          "id": "claude-haiku-4-5-20251001",
+          "name": "Claude Haiku 4.5",
+          "status": "active",
+          "release_date": "2025-10-15",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1,
+            "output": 5,
+            "cache_read": 0.1,
+            "cache_write": 1.25
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 1 + c * 5 + cr * 0.1 + cc * 1.25)"
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "name": "Claude Haiku 5.5",
+          "status": "active",
+          "release_date": "2026-10-07",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.5,
+            "cache_read": 0.01,
+            "cache_write": 0.125,
+            "tiers": [
+              {
+                "input": 0.5,
+                "output": 2.5,
+                "cache_read": 0.05,
+                "cache_write": 0.625,
+                "tier": {
+                  "type": "context",
+                  "size": 100000
+                }
+              }
+            ]
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 100000 ? tier(\"standard\", p * 0.1 + c * 0.5 + cr * 0.01 + cc * 0.125) : tier(\"long_context\", p * 0.5 + c * 2.5 + cr * 0.05 + cc * 0.625)"
+        },
+        {
+          "id": "claude-opus-4-5",
+          "name": "Claude Opus 4.5 (latest)",
+          "status": "active",
+          "release_date": "2025-11-24",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 5,
+            "output": 25,
+            "cache_read": 0.5,
+            "cache_write": 6.25
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 5 + c * 25 + cr * 0.5 + cc * 6.25)"
+        },
+        {
+          "id": "claude-opus-4-5-20251101",
+          "name": "Claude Opus 4.5",
+          "status": "active",
+          "release_date": "2025-11-24",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 5,
+            "output": 25,
+            "cache_read": 0.5,
+            "cache_write": 6.25
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 5 + c * 25 + cr * 0.5 + cc * 6.25)"
+        },
+        {
+          "id": "claude-opus-4-6",
+          "name": "Claude Opus 4.6",
+          "status": "active",
+          "release_date": "2026-02-04",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 5,
+            "output": 25,
+            "cache_read": 0.5,
+            "cache_write": 6.25
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 5 + c * 25 + cr * 0.5 + cc * 6.25)"
+        },
+        {
+          "id": "claude-opus-4-7",
+          "name": "Claude Opus 4.7",
+          "status": "active",
+          "release_date": "2026-04-14",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 5,
+            "output": 25,
+            "cache_read": 0.5,
+            "cache_write": 6.25
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 5 + c * 25 + cr * 0.5 + cc * 6.25)"
+        },
+        {
+          "id": "claude-opus-4-8",
+          "name": "Claude Opus 4.8",
+          "status": "active",
+          "release_date": "2026-05-28",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 5,
+            "output": 25,
+            "cache_read": 0.5,
+            "cache_write": 6.25
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 5 + c * 25 + cr * 0.5 + cc * 6.25)"
+        },
+        {
+          "id": "claude-opus-5",
+          "name": "Claude Opus 5",
+          "status": "active",
+          "release_date": "2026-07-24",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 5,
+            "output": 25,
+            "cache_read": 0.5,
+            "cache_write": 6.25
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 5 + c * 25 + cr * 0.5 + cc * 6.25)"
+        },
+        {
+          "id": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "status": "active",
+          "release_date": "2026-09-22",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cache_read": 0.2,
+            "cache_write": 5
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 4 + c * 20 + cr * 0.2 + cc * 5)"
+        },
+        {
+          "id": "claude-sonnet-4-5",
+          "name": "Claude Sonnet 4.5 (latest)",
+          "status": "active",
+          "release_date": "2025-09-29",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 3,
+            "output": 15,
+            "cache_read": 0.3,
+            "cache_write": 3.75
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 3 + c * 15 + cr * 0.3 + cc * 3.75)"
+        },
+        {
+          "id": "claude-sonnet-4-5-20250929",
+          "name": "Claude Sonnet 4.5",
+          "status": "active",
+          "release_date": "2025-09-29",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 3,
+            "output": 15,
+            "cache_read": 0.3,
+            "cache_write": 3.75
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 3 + c * 15 + cr * 0.3 + cc * 3.75)"
+        },
+        {
+          "id": "claude-sonnet-4-6",
+          "name": "Claude Sonnet 4.6",
+          "status": "active",
+          "release_date": "2026-02-17",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 3,
+            "output": 15,
+            "cache_read": 0.3,
+            "cache_write": 3.75
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 3 + c * 15 + cr * 0.3 + cc * 3.75)"
+        },
+        {
+          "id": "claude-sonnet-5",
+          "name": "Claude Sonnet 5",
+          "status": "active",
+          "release_date": "2026-06-29",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cache_read": 0.2,
+            "cache_write": 2.5
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 2 + c * 10 + cr * 0.2 + cc * 2.5)"
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5",
+          "status": "active",
+          "release_date": "2026-09-28",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cache_read": 0.1,
+            "cache_write": 2.5
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 2 + c * 10 + cr * 0.1 + cc * 2.5)"
+        }
+      ]
+    },
+    "google": {
+      "name": "Google",
+      "models": [
+        {
+          "id": "deep-research-max-preview-04-2026",
+          "name": "Deep Research Max Preview (Apr-21-2026)",
+          "status": "active",
+          "release_date": "2026-04-21",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text",
+              "image"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 12,
+            "cache_read": 0.2,
+            "tiers": [
+              {
+                "input": 4,
+                "output": 18,
+                "cache_read": 0.4,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 4,
+              "output": 18,
+              "cache_read": 0.4
+            }
+          },
+          "classification": "manual",
+          "reason": "image/video/audio output or per-unit semantics require manual pricing",
+          "expression": null
+        },
+        {
+          "id": "deep-research-preview-04-2026",
+          "name": "Deep Research Preview (Apr-21-2026)",
+          "status": "active",
+          "release_date": "2026-04-21",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text",
+              "image"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 12,
+            "cache_read": 0.2,
+            "tiers": [
+              {
+                "input": 4,
+                "output": 18,
+                "cache_read": 0.4,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 4,
+              "output": 18,
+              "cache_read": 0.4
+            }
+          },
+          "classification": "manual",
+          "reason": "image/video/audio output or per-unit semantics require manual pricing",
+          "expression": null
+        },
+        {
+          "id": "gemini-2.5-computer-use-preview-10-2025",
+          "name": "Gemini 2.5 Computer Use Preview 10-2025",
+          "status": "active",
+          "release_date": "2025-10-07",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.25,
+            "output": 10,
+            "tiers": [
+              {
+                "input": 2.5,
+                "output": 15,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 2.5,
+              "output": 15
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 200000 ? tier(\"standard\", p * 1.25 + c * 10) : tier(\"long_context\", p * 2.5 + c * 15)"
+        },
+        {
+          "id": "gemini-2.5-flash",
+          "name": "Gemini 2.5 Flash",
+          "status": "active",
+          "release_date": "2025-06-17",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "audio",
+              "video",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 2.5,
+            "cache_read": 0.03,
+            "input_audio": 1
+          },
+          "classification": "expression",
+          "reason": "token/audio/cache pricing",
+          "expression": "tier(\"standard\", p * 0.3 + c * 2.5 + cr * 0.03 + ai * 1)"
+        },
+        {
+          "id": "gemini-2.5-flash-image",
+          "name": "Nano Banana",
+          "status": "deprecated",
+          "release_date": "2025-08-26",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text",
+              "image"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 30,
+            "cache_read": 0.075
+          },
+          "classification": "manual",
+          "reason": "image/video/audio output or per-unit semantics require manual pricing",
+          "expression": null
+        },
+        {
+          "id": "gemini-2.5-flash-lite",
+          "name": "Gemini 2.5 Flash-Lite",
+          "status": "active",
+          "release_date": "2025-06-17",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "audio",
+              "video",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.1,
+            "output": 0.4,
+            "cache_read": 0.01,
+            "input_audio": 0.3
+          },
+          "classification": "expression",
+          "reason": "token/audio/cache pricing",
+          "expression": "tier(\"standard\", p * 0.1 + c * 0.4 + cr * 0.01 + ai * 0.3)"
+        },
+        {
+          "id": "gemini-2.5-flash-preview-tts",
+          "name": "Gemini 2.5 Flash Preview TTS",
+          "status": "active",
+          "release_date": "2025-05-01",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "audio"
+            ]
+          },
+          "cost": {
+            "input": 0.5,
+            "output": 10
+          },
+          "classification": "manual",
+          "reason": "image/video/audio output or per-unit semantics require manual pricing",
+          "expression": null
+        },
+        {
+          "id": "gemini-2.5-pro",
+          "name": "Gemini 2.5 Pro",
+          "status": "active",
+          "release_date": "2025-06-17",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "audio",
+              "video",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.25,
+            "output": 10,
+            "cache_read": 0.125,
+            "tiers": [
+              {
+                "input": 2.5,
+                "output": 15,
+                "cache_read": 0.25,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 2.5,
+              "output": 15,
+              "cache_read": 0.25
+            }
+          },
+          "classification": "manual",
+          "reason": "source does not provide a separate audio input token price",
+          "expression": null
+        },
+        {
+          "id": "gemini-2.5-pro-preview-tts",
+          "name": "Gemini 2.5 Pro Preview TTS",
+          "status": "active",
+          "release_date": "2025-05-01",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "audio"
+            ]
+          },
+          "cost": {
+            "input": 1,
+            "output": 20
+          },
+          "classification": "manual",
+          "reason": "image/video/audio output or per-unit semantics require manual pricing",
+          "expression": null
+        },
+        {
+          "id": "gemini-3-flash-preview",
+          "name": "Gemini 3 Flash Preview",
+          "status": "active",
+          "release_date": "2025-12-17",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.5,
+            "output": 3,
+            "cache_read": 0.05,
+            "input_audio": 1
+          },
+          "classification": "expression",
+          "reason": "token/audio/cache pricing",
+          "expression": "tier(\"standard\", p * 0.5 + c * 3 + cr * 0.05 + ai * 1)"
+        },
+        {
+          "id": "gemini-3-pro-image",
+          "name": "Nano Banana Pro",
+          "status": "active",
+          "release_date": "2026-05-28",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text",
+              "image"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 120
+          },
+          "classification": "manual",
+          "reason": "image/video/audio output or per-unit semantics require manual pricing",
+          "expression": null
+        },
+        {
+          "id": "gemini-3.1-flash-image",
+          "name": "Nano Banana 2",
+          "status": "active",
+          "release_date": "2026-05-28",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "pdf"
+            ],
+            "output": [
+              "text",
+              "image"
+            ]
+          },
+          "cost": {
+            "input": 0.5,
+            "output": 60
+          },
+          "classification": "manual",
+          "reason": "image/video/audio output or per-unit semantics require manual pricing",
+          "expression": null
+        },
+        {
+          "id": "gemini-3.1-flash-lite",
+          "name": "Gemini 3.1 Flash Lite",
+          "status": "active",
+          "release_date": "2026-05-07",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.25,
+            "output": 1.5,
+            "cache_read": 0.025,
+            "input_audio": 0.5
+          },
+          "classification": "expression",
+          "reason": "token/audio/cache pricing",
+          "expression": "tier(\"standard\", p * 0.25 + c * 1.5 + cr * 0.025 + ai * 0.5)"
+        },
+        {
+          "id": "gemini-3.1-flash-lite-image",
+          "name": "Nano Banana 2 Lite",
+          "status": "active",
+          "release_date": "2026-06-30",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text",
+              "image"
+            ]
+          },
+          "cost": {
+            "input": 0.25,
+            "output": 30
+          },
+          "classification": "manual",
+          "reason": "image/video/audio output or per-unit semantics require manual pricing",
+          "expression": null
+        },
+        {
+          "id": "gemini-3.1-flash-lite-preview",
+          "name": "Gemini 3.1 Flash Lite Preview",
+          "status": "retired",
+          "release_date": "2026-03-03",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.25,
+            "output": 1.5,
+            "cache_read": 0.025,
+            "input_audio": 0.5
+          },
+          "classification": "manual",
+          "reason": "Google shut down this exact API ID on 2026-05-25; use gemini-3.1-flash-lite after verifying channel mapping",
+          "expression": null,
+          "official_sources": [
+            {
+              "url": "https://ai.google.dev/gemini-api/docs/deprecations",
+              "checked_at": "2026-10-31",
+              "notes": [
+                "Shutdown date 2026-05-25. A replacement tariff is not a current price for the retired ID."
+              ]
+            }
+          ],
+          "baseline": {
+            "expression": "tier(\"baseline_historical\", p * 0.25 + c * 1.5 + cr * 0.025 + ai * 0.5)",
+            "basis": "Historical Google model entry in models.dev; the exact preview ID is retired.",
+            "limitations": [
+              "Historical baseline only; importing a price does not restore the retired official endpoint.",
+              "Audio input $0.50/1M. Audio cache reads have a different price ($0.05/1M); the current engine has no separate audio cache variable, so this baseline requires text/image/video cache only.",
+              "Cache storage and grounding are separate charges."
+            ],
+            "source": {
+              "url": "https://models.dev/api.json",
+              "provider_entries": [
+                "google/gemini-3.1-flash-lite-preview"
+              ],
+              "snapshot_sha256": "9e7ca64557d71472f4bfaa5639861bc7534a84e7e550dabdbb3047a3f62952ec"
+            }
+          }
+        },
+        {
+          "id": "gemini-3.1-flash-live-preview",
+          "name": "Gemini 3.1 Flash Live Preview",
+          "status": "active",
+          "release_date": "2026-03-26",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio"
+            ],
+            "output": [
+              "text",
+              "audio"
+            ]
+          },
+          "cost": {
+            "input": 0.75,
+            "output": 4.5,
+            "input_audio": 3,
+            "output_audio": 12
+          },
+          "classification": "expression",
+          "reason": "token/audio/cache pricing",
+          "expression": "tier(\"standard\", p * 0.75 + c * 4.5 + ai * 3 + ao * 12)"
+        },
+        {
+          "id": "gemini-3.1-flash-tts-preview",
+          "name": "Gemini 3.1 Flash TTS Preview",
+          "status": "active",
+          "release_date": "2026-04-15",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "audio"
+            ]
+          },
+          "cost": {
+            "input": 1,
+            "output": 20
+          },
+          "classification": "manual",
+          "reason": "image/video/audio output or per-unit semantics require manual pricing",
+          "expression": null
+        },
+        {
+          "id": "gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "status": "active",
+          "release_date": "2026-02-19",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 12,
+            "cache_read": 0.2,
+            "tiers": [
+              {
+                "input": 4,
+                "output": 18,
+                "cache_read": 0.4,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 4,
+              "output": 18,
+              "cache_read": 0.4
+            }
+          },
+          "classification": "manual",
+          "reason": "source does not provide a separate audio input token price",
+          "expression": null
+        },
+        {
+          "id": "gemini-3.1-pro-preview-customtools",
+          "name": "Gemini 3.1 Pro Preview Custom Tools",
+          "status": "active",
+          "release_date": "2026-02-19",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 12,
+            "cache_read": 0.2,
+            "tiers": [
+              {
+                "input": 4,
+                "output": 18,
+                "cache_read": 0.4,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 4,
+              "output": 18,
+              "cache_read": 0.4
+            }
+          },
+          "classification": "manual",
+          "reason": "source does not provide a separate audio input token price",
+          "expression": null
+        },
+        {
+          "id": "gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "status": "active",
+          "release_date": "2026-05-19",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 9,
+            "cache_read": 0.15,
+            "input_audio": 1.5
+          },
+          "classification": "expression",
+          "reason": "token/audio/cache pricing",
+          "expression": "tier(\"standard\", p * 1.5 + c * 9 + cr * 0.15 + ai * 1.5)"
+        },
+        {
+          "id": "gemini-3.5-flash-lite",
+          "name": "Gemini 3.5 Flash-Lite",
+          "status": "active",
+          "release_date": "2026-07-21",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 2.5,
+            "cache_read": 0.03
+          },
+          "classification": "expression",
+          "reason": "official standard API price; all input modalities have the same rate",
+          "expression": "tier(\"standard\", p * 0.3 + c * 2.5 + cr * 0.03)",
+          "official_sources": [
+            {
+              "url": "https://ai.google.dev/gemini-api/docs/pricing",
+              "checked_at": "2026-10-31",
+              "notes": [
+                "Standard paid tier, USD per 1M tokens. Audio/image/video input stays in p at the same price.",
+                "Output includes thinking. Explicit cache storage is $1 per 1M tokens per hour; storage and grounding charges are outside this token expression.",
+                "Batch, Flex, Priority and Contributor are separate service tiers."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gemini-3.5-live-translate-preview",
+          "name": "Gemini 3.5 Live Translate Preview",
+          "status": "active",
+          "release_date": "2026-06-09",
+          "modalities": {
+            "input": [
+              "audio"
+            ],
+            "output": [
+              "audio",
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 3.5,
+            "output": 21,
+            "input_audio": 3.5,
+            "output_audio": 21
+          },
+          "classification": "expression",
+          "reason": "token/audio/cache pricing",
+          "expression": "tier(\"standard\", p * 3.5 + c * 21 + ai * 3.5 + ao * 21)"
+        },
+        {
+          "id": "gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "status": "active",
+          "release_date": "2026-07-21",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.75,
+            "output": 3.75,
+            "cache_read": 0.075,
+            "input_audio": 0.75
+          },
+          "classification": "expression",
+          "reason": "token/audio/cache pricing",
+          "expression": "tier(\"standard\", p * 0.75 + c * 3.75 + cr * 0.075 + ai * 0.75)"
+        },
+        {
+          "id": "gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "status": "active",
+          "release_date": "2026-08-13",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.75,
+            "output": 3.75,
+            "cache_read": 0.075,
+            "input_audio": 0.75
+          },
+          "classification": "expression",
+          "reason": "token/audio/cache pricing",
+          "expression": "tier(\"standard\", p * 0.75 + c * 3.75 + cr * 0.075 + ai * 0.75)"
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "status": "active",
+          "release_date": "2026-09-02",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.75,
+            "output": 3.75,
+            "cache_read": 0.075,
+            "input_audio": 0.75
+          },
+          "classification": "expression",
+          "reason": "token/audio/cache pricing",
+          "expression": "tier(\"standard\", p * 0.75 + c * 3.75 + cr * 0.075 + ai * 0.75)"
+        },
+        {
+          "id": "gemini-4-argon",
+          "name": "Gemini 4 Argon",
+          "status": "active",
+          "release_date": "2026-10-13",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cache_read": 0.1,
+            "input_audio": 2
+          },
+          "classification": "expression",
+          "reason": "token/audio/cache pricing",
+          "expression": "tier(\"standard\", p * 2 + c * 10 + cr * 0.1 + ai * 2)"
+        },
+        {
+          "id": "gemini-embedding-001",
+          "name": "Gemini Embedding 001",
+          "status": "active",
+          "release_date": "2025-05-20",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0
+          },
+          "classification": "expression",
+          "reason": "token/cache pricing",
+          "expression": "tier(\"standard\", p * 0.15 + c * 0)"
+        },
+        {
+          "id": "gemini-embedding-2",
+          "name": "Gemini Embedding 2",
+          "status": "active",
+          "release_date": "2026-04-22",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "audio",
+              "video",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.2,
+            "output": 0,
+            "input_audio": 6.5
+          },
+          "classification": "expression",
+          "reason": "token/audio/cache pricing",
+          "expression": "tier(\"standard\", p * 0.2 + c * 0 + ai * 6.5)"
+        },
+        {
+          "id": "gemini-flash-latest",
+          "name": "Gemini Flash Latest",
+          "status": "active",
+          "release_date": "2026-08-13",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.75,
+            "output": 3.75,
+            "cache_read": 0.075,
+            "input_audio": 0.75
+          },
+          "classification": "expression",
+          "reason": "token/audio/cache pricing",
+          "expression": "tier(\"standard\", p * 0.75 + c * 3.75 + cr * 0.075 + ai * 0.75)"
+        },
+        {
+          "id": "gemini-flash-lite-latest",
+          "name": "Gemini Flash-Lite Latest",
+          "status": "active",
+          "release_date": "2026-07-21",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.3,
+            "output": 2.5,
+            "cache_read": 0.03
+          },
+          "classification": "manual",
+          "reason": "source does not provide a separate audio input token price",
+          "expression": null
+        },
+        {
+          "id": "gemini-omni-flash-preview",
+          "name": "Gemini Omni Flash Preview",
+          "status": "active",
+          "release_date": "2026-06-30",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "video"
+            ]
+          },
+          "cost": {
+            "input": 1.5,
+            "output": 17.5
+          },
+          "classification": "manual",
+          "reason": "image/video/audio output or per-unit semantics require manual pricing",
+          "expression": null
+        },
+        {
+          "id": "gemini-pro-latest",
+          "name": "Gemini Pro Latest",
+          "status": "active",
+          "release_date": "2026-02-19",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 12,
+            "cache_read": 0.2,
+            "tiers": [
+              {
+                "input": 4,
+                "output": 18,
+                "cache_read": 0.4,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 4,
+              "output": 18,
+              "cache_read": 0.4
+            }
+          },
+          "classification": "manual",
+          "reason": "source does not provide a separate audio input token price",
+          "expression": null
+        },
+        {
+          "id": "gemma-4-26b-a4b-it",
+          "name": "Gemma 4 26B A4B IT",
+          "status": "active",
+          "release_date": "2026-04-02",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": null,
+          "classification": "manual",
+          "reason": "missing or non-token pricing",
+          "expression": null
+        },
+        {
+          "id": "gemma-4-31b-it",
+          "name": "Gemma 4 31B IT",
+          "status": "active",
+          "release_date": "2026-04-02",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": null,
+          "classification": "manual",
+          "reason": "missing or non-token pricing",
+          "expression": null
+        },
+        {
+          "id": "lyria-3-clip-preview",
+          "name": "Lyria 3 Clip Preview",
+          "status": "active",
+          "release_date": "2026-03-25",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text",
+              "audio"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "classification": "manual",
+          "reason": "image/video/audio output or per-unit semantics require manual pricing",
+          "expression": null
+        },
+        {
+          "id": "lyria-3-pro-preview",
+          "name": "Lyria 3 Pro Preview",
+          "status": "active",
+          "release_date": "2026-03-25",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text",
+              "audio"
+            ]
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "classification": "manual",
+          "reason": "image/video/audio output or per-unit semantics require manual pricing",
+          "expression": null
+        }
+      ]
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "models": [
+        {
+          "id": "deepseek-flash",
+          "name": "DeepSeek V4.1 Flash 1017",
+          "status": "active",
+          "release_date": "2026-10-17",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "reasoning": 0.6,
+            "cache_read": 0.003
+          },
+          "classification": "manual",
+          "reason": "models.dev omits DeepSeek peak/off-peak schedule; preserve NewAPI built-in pricing expression",
+          "expression": null
+        },
+        {
+          "id": "deepseek-v4-flash",
+          "name": "DeepSeek V4 Flash",
+          "status": "deprecated",
+          "release_date": "2026-10-17",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "reasoning": 0.6,
+            "cache_read": 0.003
+          },
+          "classification": "manual",
+          "reason": "models.dev omits DeepSeek peak/off-peak schedule; preserve NewAPI built-in pricing expression",
+          "expression": null
+        },
+        {
+          "id": "deepseek-v4-flash-vision-exp",
+          "name": "DeepSeek V4 Flash Vision Exp",
+          "status": "deprecated",
+          "release_date": "2026-10-17",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.15,
+            "output": 0.6,
+            "reasoning": 0.6,
+            "cache_read": 0.003
+          },
+          "classification": "manual",
+          "reason": "models.dev omits DeepSeek peak/off-peak schedule; preserve NewAPI built-in pricing expression",
+          "expression": null
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "status": "active",
+          "release_date": "2026-08-13",
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 0.66,
+            "output": 1.98,
+            "reasoning": 1.98,
+            "cache_read": 0.022
+          },
+          "classification": "manual",
+          "reason": "models.dev omits DeepSeek peak/off-peak schedule; preserve NewAPI built-in pricing expression",
+          "expression": null
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "status": "active",
+          "release_date": null,
+          "modalities": {},
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cache_read": 0.006
+          },
+          "classification": "expression",
+          "reason": "Independent upstream model ID supplied by the operator; official DeepSeek V4.1 Flash tariff used as the requested baseline",
+          "expression": "weekday(\"Asia/Shanghai\") >= 1 && weekday(\"Asia/Shanghai\") <= 5 && ((hour(\"Asia/Shanghai\") >= 9 && hour(\"Asia/Shanghai\") < 12) || (hour(\"Asia/Shanghai\") >= 14 && hour(\"Asia/Shanghai\") < 18)) ? tier(\"peak\", p * 0.3 + cr * 0.006 + c * 1.2) : tier(\"off_peak\", p * 0.15 + cr * 0.003 + c * 0.6)",
+          "official_model_id": "deepseek-flash",
+          "reference_cost": {
+            "off_peak": {
+              "input": 0.15,
+              "output": 0.6,
+              "cache_read": 0.003
+            },
+            "peak": {
+              "input": 0.3,
+              "output": 1.2,
+              "cache_read": 0.006
+            }
+          },
+          "official_sources": [
+            {
+              "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+              "checked_at": "2026-10-31",
+              "notes": [
+                "DeepSeek-V4.1-Flash-1017 uses model=deepseek-flash.",
+                "Peak Monday-Friday 01:00-04:00 and 06:00-10:00 UTC, excluding Chinese public holidays; all other hours are off-peak.",
+                "Documented legacy aliases: deepseek-v4-flash and deepseek-v4-flash-vision-exp.",
+                "NewAPI built-in pricing currently omits Chinese public holiday exceptions."
+              ]
+            }
+          ],
+          "baseline": {
+            "expression": "weekday(\"Asia/Shanghai\") >= 1 && weekday(\"Asia/Shanghai\") <= 5 && ((hour(\"Asia/Shanghai\") >= 9 && hour(\"Asia/Shanghai\") < 12) || (hour(\"Asia/Shanghai\") >= 14 && hour(\"Asia/Shanghai\") < 18)) ? tier(\"peak\", p * 0.3 + cr * 0.006 + c * 1.2) : tier(\"off_peak\", p * 0.15 + cr * 0.003 + c * 0.6)",
+            "basis": "Official DeepSeek V4.1 Flash tariff assigned to the independent upstream ID without rewriting requests.",
+            "limitations": [
+              "Chinese public-holiday off-peak exceptions are not implemented.",
+              "No channel model_mapping is required or created. Upstream receives deepseek-v4.1-flash unchanged."
+            ]
+          },
+          "pricing_limitations": [
+            "Official DeepSeek V4.1 Flash prices are assigned to independent upstream ID deepseek-v4.1-flash; the reseller can charge different rates.",
+            "Peak/off-peak windows are implemented; Chinese public-holiday exceptions are not implemented."
+          ],
+          "metadata": {
+            "description": "DeepSeek V4.1 Flash. Independent upstream ID; official DeepSeek V4.1 Flash token tariff used as baseline.",
+            "status": 1,
+            "name_rule": 0,
+            "sync_official": 0
+          }
+        }
+      ]
+    },
+    "xai": {
+      "name": "xAI",
+      "models": [
+        {
+          "id": "grok-4",
+          "name": "Grok 4 (unverified current alias)",
+          "status": "unverified",
+          "release_date": null,
+          "modalities": {},
+          "cost": {
+            "input": 3,
+            "output": 15,
+            "cache_read": 0.75
+          },
+          "classification": "manual",
+          "reason": "original Grok 4 release retired; current exact grok-4 alias target is not confirmed; do not import historical pricing as current",
+          "expression": null,
+          "official_sources": [
+            {
+              "url": "https://docs.x.ai/developers/migration/may-15-retirement",
+              "checked_at": "2026-10-31",
+              "notes": [
+                "grok-4-0709 redirects to grok-4.3 since 2026-05-15 at 12:00 PM PT and uses replacement pricing.",
+                "The notice names grok-4-0709, not the exact grok-4 ID. Verify upstream mapping."
+              ]
+            },
+            {
+              "url": "https://docs.x.ai/developers/models/grok-4.3.md",
+              "checked_at": "2026-10-31",
+              "notes": [
+                "Reference replacement standard prices: below 200000 input tokens, input/cache/output $1.25/$0.20/$2.50; at or above 200000 $2.50/$0.40/$5.00.",
+                "These are grok-4.3 prices, not an assumed tariff for grok-4."
+              ]
+            }
+          ],
+          "baseline": {
+            "expression": "tier(\"baseline_original\", p * 3 + c * 15 + cr * 0.75)",
+            "basis": "Original Grok 4 tariff retained in models.dev (llmgateway and helicone); historical, not the current price of the redirected xAI release.",
+            "limitations": [
+              "The exact grok-4 alias is not confirmed in current xAI docs. Do not call this a current direct-xAI quote.",
+              "If upstream serves grok-4.3, its own context-tiered prices apply instead."
+            ],
+            "source": {
+              "url": "https://models.dev/api.json",
+              "provider_entries": [
+                "llmgateway/grok-4",
+                "helicone/grok-4"
+              ],
+              "snapshot_sha256": "9e7ca64557d71472f4bfaa5639861bc7534a84e7e550dabdbb3047a3f62952ec"
+            }
+          }
+        },
+        {
+          "id": "grok-4.20-0309-non-reasoning",
+          "name": "Grok 4.20 (Non-Reasoning)",
+          "status": "active",
+          "release_date": "2026-03-09",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.25,
+            "output": 2.5,
+            "cache_read": 0.2,
+            "tiers": [
+              {
+                "input": 2.5,
+                "output": 5,
+                "cache_read": 0.4,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 2.5,
+              "output": 5,
+              "cache_read": 0.4
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 200000 ? tier(\"standard\", p * 1.25 + c * 2.5 + cr * 0.2) : tier(\"long_context\", p * 2.5 + c * 5 + cr * 0.4)"
+        },
+        {
+          "id": "grok-4.20-0309-reasoning",
+          "name": "Grok 4.20 (Reasoning)",
+          "status": "active",
+          "release_date": "2026-03-09",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.25,
+            "output": 2.5,
+            "cache_read": 0.2,
+            "tiers": [
+              {
+                "input": 2.5,
+                "output": 5,
+                "cache_read": 0.4,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 2.5,
+              "output": 5,
+              "cache_read": 0.4
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 200000 ? tier(\"standard\", p * 1.25 + c * 2.5 + cr * 0.2) : tier(\"long_context\", p * 2.5 + c * 5 + cr * 0.4)"
+        },
+        {
+          "id": "grok-4.20-multi-agent-0309",
+          "name": "Grok 4.20 Multi-Agent",
+          "status": "active",
+          "release_date": "2026-03-09",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.25,
+            "output": 2.5,
+            "cache_read": 0.2,
+            "tiers": [
+              {
+                "input": 2.5,
+                "output": 5,
+                "cache_read": 0.4,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 2.5,
+              "output": 5,
+              "cache_read": 0.4
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 200000 ? tier(\"standard\", p * 1.25 + c * 2.5 + cr * 0.2) : tier(\"long_context\", p * 2.5 + c * 5 + cr * 0.4)"
+        },
+        {
+          "id": "grok-4.3",
+          "name": "Grok 4.3",
+          "status": "active",
+          "release_date": "2026-04-17",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1.25,
+            "output": 2.5,
+            "cache_read": 0.2,
+            "tiers": [
+              {
+                "input": 2.5,
+                "output": 5,
+                "cache_read": 0.4,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 2.5,
+              "output": 5,
+              "cache_read": 0.4
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 200000 ? tier(\"standard\", p * 1.25 + c * 2.5 + cr * 0.2) : tier(\"long_context\", p * 2.5 + c * 5 + cr * 0.4)"
+        },
+        {
+          "id": "grok-4.5",
+          "name": "Grok 4.5",
+          "status": "active",
+          "release_date": "2026-07-08",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 6,
+            "cache_read": 0.3,
+            "tiers": [
+              {
+                "input": 4,
+                "output": 12,
+                "cache_read": 0.6,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 4,
+              "output": 12,
+              "cache_read": 0.6
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 200000 ? tier(\"standard\", p * 2 + c * 6 + cr * 0.3) : tier(\"long_context\", p * 4 + c * 12 + cr * 0.6)"
+        },
+        {
+          "id": "grok-4.6",
+          "name": "Grok 4.6",
+          "status": "active",
+          "release_date": "2026-08-12",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 6,
+            "cache_read": 0.5,
+            "tiers": [
+              {
+                "input": 4,
+                "output": 12,
+                "cache_read": 1,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 4,
+              "output": 12,
+              "cache_read": 1
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 200000 ? tier(\"standard\", p * 2 + c * 6 + cr * 0.5) : tier(\"long_context\", p * 4 + c * 12 + cr * 1)"
+        },
+        {
+          "id": "grok-4.7",
+          "name": "Grok 4.7",
+          "status": "active",
+          "release_date": "2026-09-21",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 6,
+            "cache_read": 0.5,
+            "tiers": [
+              {
+                "input": 4,
+                "output": 12,
+                "cache_read": 1,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 4,
+              "output": 12,
+              "cache_read": 1
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 200000 ? tier(\"standard\", p * 2 + c * 6 + cr * 0.5) : tier(\"long_context\", p * 4 + c * 12 + cr * 1)"
+        },
+        {
+          "id": "grok-build-0.1",
+          "name": "Grok Build 0.1",
+          "status": "active",
+          "release_date": "2026-04-16",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 1,
+            "output": 2,
+            "cache_read": 0.2,
+            "tiers": [
+              {
+                "input": 2,
+                "output": 4,
+                "cache_read": 0.4,
+                "tier": {
+                  "type": "context",
+                  "size": 200000
+                }
+              }
+            ],
+            "context_over_200k": {
+              "input": 2,
+              "output": 4,
+              "cache_read": 0.4
+            }
+          },
+          "classification": "expression",
+          "reason": "token/cache/context-tier pricing",
+          "expression": "len <= 200000 ? tier(\"standard\", p * 1 + c * 2 + cr * 0.2) : tier(\"long_context\", p * 2 + c * 4 + cr * 0.4)"
+        },
+        {
+          "id": "grok-imagine-image",
+          "name": "Grok Imagine Image",
+          "status": "active",
+          "release_date": "2026-01-28",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "image"
+            ]
+          },
+          "cost": null,
+          "classification": "manual",
+          "reason": "missing or non-token pricing",
+          "expression": null
+        },
+        {
+          "id": "grok-imagine-image-quality",
+          "name": "Grok Imagine Image Quality",
+          "status": "deprecated",
+          "release_date": "2026-04-03",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "image"
+            ]
+          },
+          "cost": null,
+          "classification": "manual",
+          "reason": "missing or non-token pricing",
+          "expression": null
+        },
+        {
+          "id": "grok-imagine-video",
+          "name": "Grok Imagine Video",
+          "status": "active",
+          "release_date": "2026-01-28",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "video"
+            ]
+          },
+          "cost": null,
+          "classification": "manual",
+          "reason": "missing or non-token pricing",
+          "expression": null
+        },
+        {
+          "id": "grok-imagine-video-1.5",
+          "name": "Grok Imagine Video 1.5",
+          "status": "active",
+          "release_date": "2026-05-30",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "audio"
+            ],
+            "output": [
+              "video"
+            ]
+          },
+          "cost": null,
+          "classification": "manual",
+          "reason": "missing or non-token pricing",
+          "expression": null
+        },
+        {
+          "id": "grok-imagine-video-1.5-lite",
+          "name": "Grok Imagine Video 1.5 Lite",
+          "status": "active",
+          "release_date": "2026-10-01",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "video"
+            ]
+          },
+          "cost": null,
+          "classification": "manual",
+          "reason": "missing or non-token pricing",
+          "expression": null
+        }
+      ]
+    },
+    "moonshotai": {
+      "name": "Moonshot AI",
+      "models": [
+        {
+          "id": "kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "status": "active",
+          "release_date": "2026-10-23",
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "cost": {
+            "input": 2,
+            "output": 10,
+            "cache_read": 0.2,
+            "cache_write": 2,
+            "cache_write_1h": 4
+          },
+          "classification": "expression",
+          "reason": "Official global USD standard tariff; cache-write TTL prices require corresponding upstream usage counters",
+          "expression": "tier(\"standard\", p * 2 + c * 10 + cr * 0.2 + cc * 2 + cc1h * 4)",
+          "reference_expression": "tier(\"standard\", p * 2 + c * 10 + cr * 0.2 + cc * 2 + cc1h * 4)",
+          "official_sources": [
+            {
+              "url": "https://platform.kimi.ai/docs/pricing/chat",
+              "checked_at": "2026-10-31",
+              "notes": [
+                "Global USD prices per 1M tokens; distinct from China/CNY and Kimi Code subscriptions.",
+                "Input $2, output $10, cache hit $0.20, 5m write $2, 1h write $4. Batch costs 60% of standard."
+              ]
+            },
+            {
+              "url": "https://platform.kimi.ai/docs/guide/context-caching",
+              "checked_at": "2026-10-31",
+              "notes": [
+                "Chat/Responses usage reports total cache_write_tokens; 5m/1h split is in Msh-Usage-Cache-Write-Tokens-5m and Msh-Usage-Cache-Write-Tokens-1h response headers.",
+                "Messages reports ephemeral_5m_input_tokens and ephemeral_1h_input_tokens. Cache hits, writes and uncached remainder are disjoint.",
+                "TTL is locked at first write; do not infer charged TTL solely from the current request parameter."
+              ]
+            }
+          ],
+          "baseline": {
+            "expression": "tier(\"baseline_5m_cache\", p * 2 + c * 10 + cr * 0.2 + cc * 2 + cc1h * 4)",
+            "basis": "Official global USD standard tariff with default 5m cache writes; includes 1h writes only when the upstream usage exposes them in cc1h.",
+            "limitations": [
+              "Chat/Responses must use 5m writes. The current adapter does not normalize the Kimi 1h response headers; 1h writes would otherwise be undercharged.",
+              "Messages usage with explicit ephemeral_1h_input_tokens can price cc1h at $4.",
+              "Do not infer applied TTL from a request parameter: the upstream can retain an existing cache TTL."
+            ]
+          },
+          "pricing_limitations": [
+            "The tariff includes 5m and 1h cache writes. Current NewAPI does not normalize Kimi Chat/Responses Msh-Usage cache-write TTL headers; 1h writes cannot be accounted for exactly on those protocols.",
+            "Messages usage with explicit 5m/1h counters can be priced separately. Creating metadata and pricing does not add missing cache usage extraction."
+          ],
+          "metadata": {
+            "description": "Kimi K3.1 Pro. Official global USD standard token tariff; exact cache-write billing requires upstream usage counters including TTL.",
+            "status": 1,
+            "name_rule": 0,
+            "sync_official": 0
+          }
+        }
+      ]
+    }
+  }
+}

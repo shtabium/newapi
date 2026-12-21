@@ -41,6 +41,21 @@ func accessTokenScopeRule(scope string) accessTokenRouteRule {
 // Casbin-guarded routes declare themselves through
 // DeclareAccessTokenPermissionRoute when they are registered.
 var accessTokenRouteRules = map[string]accessTokenRouteRule{
+	// Wallet operations require an authenticated browser session.
+	"GET /api/user/shtabium-wallet/session":                   accessTokenSessionRule,
+	"POST /api/user/shtabium-wallet/session":                  accessTokenSessionRule,
+	"GET /api/user/shtabium-wallet/policy":                    accessTokenSessionRule,
+	"GET /api/user/shtabium-wallet/orders":                    accessTokenSessionRule,
+	"GET /api/user/shtabium-wallet/orders/:id":                accessTokenSessionRule,
+	"GET /api/user/shtabium-wallet/credits":                   accessTokenSessionRule,
+	"POST /api/user/shtabium-wallet/quotes":                   accessTokenSessionRule,
+	"POST /api/user/shtabium-wallet/orders":                   accessTokenSessionRule,
+	"POST /api/user/shtabium-wallet/orders/:id/attempts":      accessTokenSessionRule,
+	"GET /api/user/shtabium-wallet/referrals":                 accessTokenSessionRule,
+	"GET /api/user/shtabium-wallet/referrals/transfer-limits": accessTokenSessionRule,
+	"GET /api/user/shtabium-wallet/referrals/transfers/:id":   accessTokenSessionRule,
+	"POST /api/user/shtabium-wallet/referrals/transfers":      accessTokenSessionRule,
+
 	// router/api-router.go: top level
 	"GET /api/models":                     accessTokenScopeRule("profile:read"),
 	"GET /api/status/test":                accessTokenScopeRule("log:read"),

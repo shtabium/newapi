@@ -1,0 +1,66 @@
+name: Publish NewAPI channels
+
+on:
+  push:
+    branches: [main, dev]
+    paths:
+      - '**'
+      - '!docs/**'
+      - '!**/*.md'
+      - 'THIRD-PARTY-LICENSES.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newapi-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: registry-publish
+    env:
+      IMAGE: registry-gitlab.shtab.digital/internal/shtabium/new-api
+      BUILD_TAG: ${{ github.sha }}-wallet-${{ github.run_id }}-${{ github.run_attempt }}
+      CHANNEL: ${{ github.ref_name == 'main' && 'production' || 'development' }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Build and verify linux/amd64 image
+        run: |
+          set -eu
+          source_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          docker build --pull --platform linux/amd64 \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=$source_url" \
+            -t "$IMAGE:$BUILD_TAG" .
+          actual=$(docker image inspect --format '{{.Os}}/{{.Architecture}} {{index .Config.Labels "org.opencontainers.image.revision"}} {{index .Config.Labels "org.opencontainers.image.source"}}' "$IMAGE:$BUILD_TAG")
+          test "$actual" = "linux/amd64 $GITHUB_SHA $source_url"
+
+      - name: Log in to GitLab Registry
+        uses: docker/login-action@c99871dec2022cc055c062a10cc1a1310835ceb4 # v4.3.0
+        with:
+          registry: registry-gitlab.shtab.digital
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Publish build and promote branch channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          docker push "$IMAGE:$BUILD_TAG"
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::warning::Branch moved, skipping channel promotion"
+            exit 0
+          fi
+          docker tag "$IMAGE:$BUILD_TAG" "$IMAGE:$CHANNEL"
+          docker push "$IMAGE:$CHANNEL"
+          echo "Published $IMAGE:$BUILD_TAG and $IMAGE:$CHANNEL" >> "$GITHUB_STEP_SUMMARY"

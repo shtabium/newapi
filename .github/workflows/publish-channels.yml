@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 concurrency:
   group: newapi-publish-${{ github.ref }}
@@ -22,9 +23,8 @@ jobs:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment: registry-publish
     env:
-      IMAGE: registry-gitlab.shtab.digital/internal/shtabium/new-api
+      IMAGE: ghcr.io/shtabium/newapi
       BUILD_TAG: ${{ github.sha }}-wallet-${{ github.run_id }}-${{ github.run_attempt }}
       CHANNEL: ${{ github.ref_name == 'main' && 'production' || 'development' }}
     steps:
@@ -43,12 +43,12 @@ jobs:
           actual=$(docker image inspect --format '{{.Os}}/{{.Architecture}} {{index .Config.Labels "org.opencontainers.image.revision"}} {{index .Config.Labels "org.opencontainers.image.source"}}' "$IMAGE:$BUILD_TAG")
           test "$actual" = "linux/amd64 $GITHUB_SHA $source_url"
 
-      - name: Log in to GitLab Registry
+      - name: Log in to GitHub Container Registry
         uses: docker/login-action@c99871dec2022cc055c062a10cc1a1310835ceb4 # v4.3.0
         with:
-          registry: registry-gitlab.shtab.digital
-          username: ${{ secrets.REGISTRY_USERNAME }}
-          password: ${{ secrets.REGISTRY_PASSWORD }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish build and promote branch channel
         env:

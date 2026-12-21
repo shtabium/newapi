@@ -171,3 +171,53 @@ func TestShtabiumManagedResponsesHistory(t *testing.T) {
 	require.NotNil(t, e)
 	require.Nil(t, body)
 }
+
+func TestShtabiumWebSocketContinuation(t *testing.T) {
+	for _, event := range []string{"response.output_item.done", "response.completed", "response.done"} {
+		t.Run(event, func(t *testing.T) {
+			request := func(account string) *gin.Context {
+				c, _ := gin.CreateTestContext(httptest.NewRecorder())
+				c.Request = httptest.NewRequest(http.MethodGet, "/v1/responses", nil)
+				c.Set(service.ShtabiumAdmissionCatalogKey, true)
+				common.SetContextKey(c, constant.ContextKeyOriginalModel, "gpt-5")
+				common.SetContextKey(c, constant.ContextKeyChannelType, constant.ChannelTypeOpenAI)
+				common.SetContextKey(c, constant.ContextKeyChannelId, 42)
+				common.SetContextKey(c, constant.ContextKeyChannelBaseUrl, "https://synthetic.example")
+				common.SetContextKey(c, constant.ContextKeyChannelKey, account)
+				return c
+			}
+			req := dto.OpenAIResponsesRequest{Model: "gpt-5", Input: []byte(`"hello"`)}
+			send := func(c *gin.Context) ([]byte, *types.NewAPIError) {
+				return buildResponsesWSCreatePayload(c, relaycommon.GenRelayInfoResponses(c, &req), req, nil, "stream")
+			}
+			c := request("owner")
+			_, err := send(c)
+			require.Nil(t, err)
+			item := `{"type":"compaction","encrypted_content":"ws-` + event + `"}`
+			frame := `{"type":"` + event + `","response":{"output":[` + item + `]}}`
+			if event == "response.output_item.done" {
+				frame = `{"type":"response.output_item.done","item":` + item + `}`
+			}
+			observeResponsesWSHistory(c, event, []byte(frame))
+			req.Input = []byte("[" + item + "]")
+			wire, err := send(request("owner"))
+			require.Nil(t, err)
+			require.Contains(t, string(wire), "ws-"+event)
+			wire, err = send(request("other"))
+			require.NotNil(t, err)
+			require.Empty(t, wire)
+			// An empty replica has no origin record. The original item must
+			// stop locally and a user-reviewed portable replacement must pass.
+			req.Input = []byte(`[{"type":"compaction","encrypted_content":"unseen-on-this-replica"}]`)
+			wire, err = send(request("owner"))
+			require.NotNil(t, err)
+			require.Equal(t, http.StatusConflict, err.StatusCode)
+			require.Empty(t, wire)
+			req.Input = []byte(`[{"type":"message","role":"user","content":[{"type":"input_text","text":"reviewed history"}]}]`)
+			wire, err = send(request("owner"))
+			require.Nil(t, err)
+			require.Contains(t, string(wire), "reviewed history")
+			require.NotContains(t, string(wire), "encrypted_content")
+		})
+	}
+}

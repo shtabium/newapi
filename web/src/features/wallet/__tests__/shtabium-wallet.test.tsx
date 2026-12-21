@@ -86,12 +86,14 @@ beforeEach(async () => {
 
 function mountWallet({
   rub = true,
+  preferRub = false,
   ordinary = true,
   beta = false,
   rewards = '0',
   connected = true,
 }: {
   rub?: boolean
+  preferRub?: boolean
   ordinary?: boolean
   beta?: boolean
   rewards?: string
@@ -113,6 +115,7 @@ function mountWallet({
             { amountUsd: '500', creditUsd: '525', bonusUsd: '25' },
           ],
           rubEnabled: rub,
+          preferRub,
           checkoutOrigin: payOrigin,
           tosRevision: 'wallet-terms-1',
           tosUrl: 'https://wallet.example.test/terms',
@@ -221,6 +224,14 @@ it('shows an ordinary recoverable error for the legacy wallet reconnect code', (
     'Unable to complete this action. Try again.'
   )
   expect(screen.queryByText('Sign in again')).not.toBeInTheDocument()
+})
+
+it('uses the country hint until the customer selects another method', async () => {
+  mountWallet({ preferRub: true })
+  const card = await screen.findByRole('radio', { name: /Card payment/ })
+  expect(card).toHaveAttribute('aria-checked', 'true')
+  fireEvent.click(screen.getByRole('radio', { name: /USDT/ }))
+  await waitFor(() => expect(card).toHaveAttribute('aria-checked', 'false'))
 })
 
 it('quotes rubles, requires terms, retries the same order and links the issued invoice', async () => {

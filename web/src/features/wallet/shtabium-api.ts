@@ -47,6 +47,7 @@ export type CheckoutPolicy = {
     basedOnUsd: string
   }[]
   rubEnabled: boolean
+  preferRub?: boolean
   checkoutOrigin: string | null
   tosRevision: string
   tosUrl: string | null
@@ -127,6 +128,15 @@ export async function walletRead<T>(
     // request when the original observer has just aborted its signal.
     disableDuplicate: signal !== undefined,
   })
+  // The trusted edge may supply a country hint on authenticated wallet reads.
+  const country = response.headers?.['x-shtabium-country']
+  if (
+    path === '/policy' &&
+    typeof country === 'string' &&
+    /^[A-Z]{2}$/.test(country)
+  ) {
+    return { ...response.data, preferRub: country === 'RU' }
+  }
   return response.data
 }
 

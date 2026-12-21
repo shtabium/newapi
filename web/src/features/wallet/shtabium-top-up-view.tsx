@@ -55,7 +55,8 @@ export function TopUpAmount(props: {
   onAmount: (value: string) => void
   onMethod: (value: PaymentMethod) => void
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const ru = i18n?.language?.startsWith('ru')
   const rubles = props.method === 'rub'
   const unit = rubles ? 'RUB' : 'USDT'
   const options = rubles
@@ -89,16 +90,20 @@ export function TopUpAmount(props: {
           className='wallet-top-up-methods'
         >
           <label>
-            <RadioGroupItem value='crypto' /> USDT · BNB Smart Chain (BEP-20)
+            <RadioGroupItem value='crypto' /> USDT · BNB Smart Chain (BEP-20){' '}
+            {ru ? '· для зарубежья' : '· international'}
           </label>
           <label>
-            <RadioGroupItem value='rub' /> {t('Card payment')} · RUB
+            <RadioGroupItem value='rub' />{' '}
+            {ru
+              ? 'Карта или СБП · ₽ · для России'
+              : 'Card payment / SBP · RUB · Russia'}
           </label>
         </RadioGroup>
       ) : (
         <p className='wallet-top-up-method'>
           {rubles
-            ? `${t('Card payment')} · RUB`
+            ? `${ru ? 'Карта или СБП · ₽ · для России' : 'Card payment / SBP · RUB · Russia'}`
             : 'USDT · BNB Smart Chain (BEP-20)'}
         </p>
       )}
@@ -296,7 +301,25 @@ export function OrderStatus(props: { state: string; ready?: boolean }) {
     step: 1,
     tone: 'warning',
   }
+  const russian = useTranslation().i18n?.language?.startsWith('ru')
   const states = {
+    connection_error: {
+      ...waiting,
+      heading: russian ? 'Не удалось обновить заказ' : 'Order update failed',
+      detail: russian
+        ? 'Проверьте связь и обновите статус исходного заказа.'
+        : 'Check your connection and refresh the original order.',
+    },
+    unknown: {
+      ...waiting,
+      heading: russian
+        ? 'Проверяем исходный счёт'
+        : 'Checking the original invoice',
+      detail: russian
+        ? 'Ссылка пока недоступна. Проверьте статус, не оплачивайте повторно.'
+        : 'The link is unavailable. Check status and avoid paying twice.',
+    },
+
     creating: {
       heading: t('Preparing your top-up…'),
       detail: t(

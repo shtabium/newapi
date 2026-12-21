@@ -38,19 +38,29 @@ func OpenaiTTSHandler(c *gin.Context, resp *http.Response, info *relaycommon.Rel
 
 	if info.IsStream {
 		helper.StreamScannerHandler(c, resp, info, func(data string, sr *helper.StreamResult) {
-			if service.SundaySearch(data, "usage") {
-				var simpleResponse dto.SimpleResponse
+			var terminal bool
+			if service.SundaySearch(data, "usage") || service.SundaySearch(data, "speech.audio.done") {
+				var simpleResponse struct {
+					Type  string    `json:"type"`
+					Usage dto.Usage `json:"usage"`
+					Error any       `json:"error"`
+				}
 				if err := common.Unmarshal([]byte(data), &simpleResponse); err != nil {
 					logger.LogError(c, err.Error())
 					sr.Error(err)
-				} else if simpleResponse.Usage.TotalTokens != 0 {
-					usage.PromptTokens = simpleResponse.Usage.InputTokens
-					usage.CompletionTokens = simpleResponse.OutputTokens
-					usage.TotalTokens = simpleResponse.TotalTokens
+				} else {
+					terminal = simpleResponse.Type == "speech.audio.done" && simpleResponse.Error == nil
+					if simpleResponse.Usage.TotalTokens != 0 {
+						usage.PromptTokens = simpleResponse.Usage.InputTokens
+						usage.CompletionTokens = simpleResponse.Usage.OutputTokens
+						usage.TotalTokens = simpleResponse.Usage.TotalTokens
+					}
 				}
 			}
 			if err := helper.StringData(c, data); err != nil {
 				sr.Error(err)
+			} else if terminal {
+				info.StreamStatus.MarkCompleted()
 			}
 		})
 	} else {

@@ -99,6 +99,39 @@ function loadDraft(storageKey: string): Draft | null {
   }
 }
 
+// Local country hint only. Never restrict payment methods by time zone.
+const russianZones = new Set([
+  'Europe/Kaliningrad',
+  'Europe/Moscow',
+  'Europe/Kirov',
+  'Europe/Volgograd',
+  'Europe/Astrakhan',
+  'Europe/Saratov',
+  'Europe/Ulyanovsk',
+  'Europe/Samara',
+  'Asia/Yekaterinburg',
+  'Asia/Omsk',
+  'Asia/Novosibirsk',
+  'Asia/Barnaul',
+  'Asia/Tomsk',
+  'Asia/Novokuznetsk',
+  'Asia/Krasnoyarsk',
+  'Asia/Irkutsk',
+  'Asia/Chita',
+  'Asia/Yakutsk',
+  'Asia/Khandyga',
+  'Asia/Vladivostok',
+  'Asia/Ust-Nera',
+  'Asia/Magadan',
+  'Asia/Sakhalin',
+  'Asia/Srednekolymsk',
+  'Asia/Kamchatka',
+  'Asia/Anadyr',
+])
+function preferRub() {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+  return russianZones.has(zone)
+}
 function isClosed(state?: string) {
   return state === 'credited' || state === 'cancelled' || state === 'expired'
 }
@@ -137,8 +170,8 @@ export function ShtabiumTopUp(props: {
   const prefix = ['shtabium-wallet', props.sid] as const
   const storageKey = `newapi:shtabium-wallet:${props.sid}:checkout`
   const [draft, setDraft] = useState(() => loadDraft(storageKey))
-  const [selection, setSelection] = useState<PaymentMethod>(
-    draft?.method ?? 'crypto'
+  const [selection, setSelection] = useState<PaymentMethod | undefined>(
+    draft?.method
   )
   const [editedAmount, setEditedAmount] = useState<string | null>(
     draft?.amount ?? null
@@ -164,7 +197,11 @@ export function ShtabiumTopUp(props: {
   const rub = methods?.rubEnabled === true
   const crypto = methods?.enabled === true
   const method =
-    (selection === 'rub' && rub) || (!crypto && rub) ? 'rub' : 'crypto'
+    ((selection ? selection === 'rub' : (methods?.preferRub ?? preferRub())) &&
+      rub) ||
+    (!crypto && rub)
+      ? 'rub'
+      : 'crypto'
   const beta = method === 'crypto' && methods?.betaPaymentEnabled === true
   const configuredDefault = canonicalAmount('20', method, methods)
     ? '20'
@@ -552,6 +589,7 @@ export function ShtabiumTopUp(props: {
                 onAmount={editAmount}
                 onMethod={(next) => {
                   setSelection(next)
+                  setQuoteRequest(undefined)
                   editAmount(next === 'crypto' ? configuredDefault : '')
                 }}
               />
@@ -682,7 +720,21 @@ export function ShtabiumTopUp(props: {
           )}
           {current && (
             <div className='wallet-top-up-status'>
-              <OrderStatus state={current.state} ready={!!invoiceReady} />
+              <OrderStatus
+                state={
+                  order.isError
+                    ? 'connection_error'
+                    : current.state === 'invoice_pending' &&
+                        current.attempts[0]?.state === 'unknown'
+                      ? 'unknown'
+                      : current.state === 'awaiting_payment' &&
+                          current.attempts.length &&
+                          !invoiceReady
+                        ? 'unknown'
+                        : current.state
+                }
+                ready={!!invoiceReady}
+              />
               {invoiceReady && current.invoiceExpiresAt && (
                 <p className='wallet-top-up-note'>
                   {t('Pay by {{time}}', {

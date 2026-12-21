@@ -1548,12 +1548,13 @@ func TestPluginConverterEndpointsBillLikeAdvancedCustom(t *testing.T) {
 		embeddingBody = `{"model":"` + relayTestModel + `","input":"hello there"}`
 		embedding     = `{"object":"list","data":[{"object":"embedding","index":0,"embedding":[0.1,0.2]}],"model":"m","usage":{"prompt_tokens":500,"total_tokens":500}}`
 		completion    = `{"id":"cmpl-1","object":"text_completion","created":1730000000,"model":"gpt-4o-mini","choices":[{"text":"hi","index":0,"finish_reason":"stop"}],"usage":{"prompt_tokens":1000,"completion_tokens":2000,"total_tokens":3000}}`
-		completions   = "data: {\"id\":\"cmpl-1\",\"object\":\"text_completion\",\"created\":1730000000,\"model\":\"gpt-4o-mini\",\"choices\":[{\"text\":\"hi\",\"index\":0,\"finish_reason\":null}]}\n\n" +
+		unfinished    = "data: {\"id\":\"cmpl-1\",\"object\":\"text_completion\",\"created\":1730000000,\"model\":\"gpt-4o-mini\",\"choices\":[{\"text\":\"hi\",\"index\":0,\"finish_reason\":null}]}\n\n" +
 			"data: {\"id\":\"cmpl-1\",\"object\":\"text_completion\",\"created\":1730000000,\"model\":\"gpt-4o-mini\",\"choices\":[],\"usage\":{\"prompt_tokens\":1000,\"completion_tokens\":2000,\"total_tokens\":3000}}\n\n" +
 			"data: [DONE]\n\n"
 		speech = "data: {\"type\":\"speech.audio.delta\",\"audio\":\"AAEC\"}\n\n" +
 			"data: {\"type\":\"speech.audio.done\",\"usage\":{\"input_tokens\":100,\"output_tokens\":400,\"total_tokens\":500}}\n\n"
 	)
+	completions := strings.Replace(unfinished, `"finish_reason":null`, `"finish_reason":"stop"`, 1)
 	for name, tc := range map[string]struct {
 		path, body, standard, vendor string
 		stream                       bool
@@ -1569,8 +1570,9 @@ func TestPluginConverterEndpointsBillLikeAdvancedCustom(t *testing.T) {
 			standard: `{"embedding":{"values":[0.1,0.2]}}`, unbilled: true},
 		"rerank": {path: "/v1/rerank", body: `{"model":"` + relayTestModel + `","query":"which","documents":["a","b"]}`,
 			standard: `{"results":[{"index":1,"relevance_score":0.9}],"usage":{"prompt_tokens":100,"total_tokens":100}}`},
-		"completions":        {path: "/v1/completions", body: `{"model":"` + relayTestModel + `","prompt":"hello there","max_tokens":16}`, standard: completion},
-		"completions stream": {path: "/v1/completions", body: `{"model":"` + relayTestModel + `","prompt":"hello there","max_tokens":16,"stream":true}`, standard: completions, stream: true},
+		"completions":                   {path: "/v1/completions", body: `{"model":"` + relayTestModel + `","prompt":"hello there","max_tokens":16}`, standard: completion},
+		"completions stream":            {path: "/v1/completions", body: `{"model":"` + relayTestModel + `","prompt":"hello there","max_tokens":16,"stream":true}`, standard: completions, stream: true},
+		"unfinished completions stream": {path: "/v1/completions", body: `{"model":"` + relayTestModel + `","prompt":"hello there","max_tokens":16,"stream":true}`, standard: unfinished, stream: true, unbilled: true},
 		"image generations": {path: "/v1/images/generations", body: `{"model":"` + relayTestModel + `","prompt":"a cat","n":2}`,
 			standard: `{"created":1730000000,"data":[{"url":"https://img.example/1.png"},{"url":"https://img.example/2.png"}]}`},
 		"responses compact": {path: "/v1/responses/compact", body: `{"model":"` + relayTestModel + `","input":"hello there"}`,
@@ -1625,6 +1627,9 @@ func TestPluginConverterEndpointsBillLikeAdvancedCustom(t *testing.T) {
 			assert.Equal(t, want.header.Get("Content-Type"), got.header.Get("Content-Type"))
 			if !tc.unbilled {
 				assert.Positive(t, want.quota)
+			} else if tc.stream {
+				assert.Zero(t, want.quota)
+				assert.Equal(t, "completion_not_observed", gjson.Get(want.log.Other, "customer_billing_outcome").Str)
 			}
 			assertBilledAlike(t, want, got)
 		})
@@ -2209,7 +2214,7 @@ export function reply(ctx, res) {
 	assert.Equal(t, int64(1), gjson.Get(streamed.log.Other, `request_plugins.#(stage=="reply").masked`).Int())
 
 	// A stop in a stream: an error event, the end of the stream, the
-	// upstream request canceled, and the text received so far billed. The
+	// upstream request canceled, and no charge for a stopped response. The
 	// client keeps what the check released before the stop; the 24
 	// characters it held back are never sent.
 	var canceled atomic.Bool
@@ -2238,17 +2243,19 @@ export function reply(ctx, res) {
 	assert.True(t, strings.HasSuffix(stopped.body, "data: [DONE]\n\n"), stopped.body)
 	assert.NotContains(t, stopped.body, "forbidden")
 	assert.Eventually(t, canceled.Load, time.Second, 10*time.Millisecond, "the upstream request was canceled")
-	assert.Positive(t, stopped.quota)
+	assert.Zero(t, stopped.quota)
+	assert.Positive(t, gjson.Get(stopped.log.Other, "admin_info.quota_before_delivery_policy").Int())
 	assert.Equal(t, "reply.blocked", gjson.Get(stopped.log.Other, `request_plugins.#(stage=="reply").rejected.code`).Str)
 	assert.Equal(t, "stop", gjson.Get(stopped.log.Other, `admin_info.request_plugins.#(stage=="reply").action`).Str)
 
-	// A stop of a non-stream answer: 400, billed as the answer would be.
+	// A stop of a non-stream answer: 400, with the original calculation retained only for auditing.
 	harness.upstream.respond = respondWith(http.StatusOK, "application/json", strings.Replace(chatReply, `"content":"hi"`, `"content":"a forbidden answer"`, 1))
 	rejected := harness.post(t, "/v1/chat/completions", relayTestBody)
 	assert.Equal(t, http.StatusBadRequest, rejected.status)
 	assert.Equal(t, "response_rejected", gjson.Get(rejected.body, "error.code").Str)
 	assert.NotContains(t, rejected.body, "forbidden answer")
-	assert.Equal(t, plain.quota, rejected.quota)
+	assert.Zero(t, rejected.quota)
+	assert.Equal(t, int64(plain.quota), gjson.Get(rejected.log.Other, "admin_info.quota_before_delivery_policy").Int())
 	assert.Equal(t, "reply.blocked", gjson.Get(rejected.log.Other, `request_plugins.#(stage=="reply").rejected.code`).Str)
 }
 

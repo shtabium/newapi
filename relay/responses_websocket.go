@@ -535,6 +535,7 @@ func (s *responsesWSSession) runCall(c *gin.Context, state *responsesWSCallState
 					return rejected
 				}
 				if strings.HasPrefix(event.Type, "response.") {
+					observeResponsesWSHistory(c, event.Type, incoming.body)
 					if !accepted {
 						// Like HTTP, bind the session only once upstream accepted the request.
 						service.RecordChannelAffinity(c, s.lockedChannelID)
@@ -761,6 +762,15 @@ func recordResponsesWSPluginError(c *gin.Context, info *relaycommon.RelayInfo, a
 	switch apiErr.GetErrorCode() {
 	case types.ErrorCodeRequestRejected, types.ErrorCodeRequestPluginFailed:
 		service.RecordRelayErrorLog(c, info.ChannelId, apiErr, info)
+	}
+}
+
+// Only record accepted output after stream and previous-response checks.
+// Unknown frames and failed calls must not establish a continuation origin.
+func observeResponsesWSHistory(c *gin.Context, eventType string, body []byte) {
+	switch eventType {
+	case "response.output_item.done", "response.completed", "response.done":
+		service.ObserveShtabiumHistory(c, body)
 	}
 }
 

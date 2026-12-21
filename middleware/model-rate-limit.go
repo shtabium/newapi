@@ -166,10 +166,8 @@ func memoryRateLimitHandler(subject string, duration int64, totalMaxCount, succe
 
 func modelRequestSucceeded(c *gin.Context) bool {
 	status, _ := common.GetContextKeyType[*relaycommon.StreamStatus](c, constant.ContextKeyResponseStreamStatus)
-	if status == nil {
-		return false
-	}
-	return c.Writer.Status() < 400 && !status.ResponseFailed()
+	// Non-streaming responses have no stream status.
+	return c.Writer.Status() < http.StatusBadRequest && (status == nil || !status.ResponseFailed())
 }
 
 // ModelRequestRateLimit 模型请求限流中间件

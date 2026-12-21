@@ -1246,7 +1246,7 @@ export function extractUsageOnComplete(task, taskResult, body) {
   const resolution = usage.SR ?? output.resolution;
   if (resolution != null) facts.resolution = normalizeResolution(resolution);
   if (WAN_AUDIO_VIDEO_MODELS.includes(model) && typeof usage.audio === "boolean") facts.audio = usage.audio;
-  return facts;
+  return Object.keys(facts).length ? facts : null;
 }
 
 export function buildQueryRequest(ctx) {

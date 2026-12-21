@@ -15,6 +15,7 @@ import (
 	"github.com/QuantumNous/new-api/relay/requestplugin"
 	"github.com/QuantumNous/new-api/relaykit/dto"
 	"github.com/QuantumNous/new-api/relaykit/types"
+	"github.com/QuantumNous/new-api/service"
 	"github.com/QuantumNous/new-api/setting/config"
 	"github.com/QuantumNous/new-api/setting/model_setting"
 	"github.com/QuantumNous/new-api/setting/request_plugin_setting"
@@ -142,4 +143,31 @@ func TestPrepareResponsesRequestEgressReadsTheFinalizedBody(t *testing.T) {
 	}
 	require.NotNil(t, apiErr, "egress must read the reasoning item the finalizer added")
 	assert.Equal(t, types.ErrorCodeRequestRejected, apiErr.GetErrorCode())
+}
+
+func TestShtabiumManagedResponsesHistory(t *testing.T) {
+	settings := model_setting.GetGlobalSettings()
+	previous := settings.PassThroughRequestEnabled
+	t.Cleanup(func() { settings.PassThroughRequestEnabled = previous })
+	settings.PassThroughRequestEnabled = false
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodPost, "/v1/responses", nil)
+	c.Set(service.ShtabiumAdmissionCatalogKey, true)
+	common.SetContextKey(c, constant.ContextKeyOriginalModel, "gpt-5")
+	common.SetContextKey(c, constant.ContextKeyChannelType, constant.ChannelTypeOpenAI)
+	common.SetContextKey(c, constant.ContextKeyChannelBaseUrl, "https://synthetic.example")
+	req := dto.OpenAIResponsesRequest{Model: "gpt-5", Input: []byte(`[{"type":"reasoning","encrypted_content":"foreign"},{"role":"user","content":"blue"}]`)}
+	info := relaycommon.GenRelayInfoResponses(c, &req)
+	_, body, closer, e := PrepareResponsesRequest(c, info, &req)
+	require.Nil(t, e)
+	defer closer.Close()
+	wire, err := io.ReadAll(body)
+	require.NoError(t, err)
+	require.NotContains(t, string(wire), "foreign")
+	require.Contains(t, string(wire), "blue")
+	require.Contains(t, string(req.Input), "foreign")
+	req.Input = []byte(`[{"type":"compaction","encrypted_content":"foreign"}]`)
+	_, body, _, e = PrepareResponsesRequest(c, info, &req)
+	require.NotNil(t, e)
+	require.Nil(t, body)
 }
